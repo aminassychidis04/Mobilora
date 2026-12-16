@@ -1,24 +1,26 @@
 
-/* ==================================================
-   MOBILORA – PREMIUM WEBSITE DESIGN 2.0
-   Startseite | Unternehmen | Fahrzeugüberführer
-================================================== */
+/* =========================================================
+   MOBILORA – PREMIUM DESIGN 3.0
+   Einheitliches Design für Startseite, Unternehmen & Fahrer
+   ========================================================= */
 
-/* 1. DESIGN-GRUNDLAGEN */
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --dark: #101a2b;
-    --dark-light: #192b43;
-    --blue: #1769e0;
-    --blue-light: #4c91f2;
-    --light: #f3f6fb;
-    --text: #5b687a;
+    --dark: #091321;
+    --dark-2: #101f32;
+    --dark-3: #172a42;
+    --gold: #c9a45c;
+    --gold-light: #e2c58b;
+    --gold-soft: rgba(201, 164, 92, 0.13);
+    --light: #f3f5f8;
+    --light-2: #e9edf2;
+    --text: #667386;
     --white: #ffffff;
-    --border: #e4eaf2;
-    --shadow: 0 20px 55px rgba(16, 35, 65, 0.09);
+    --border: rgba(255,255,255,0.12);
+    --shadow: 0 24px 70px rgba(0,0,0,0.22);
     --radius: 18px;
+    --content: 1240px;
 }
 
 * {
@@ -36,38 +38,49 @@ body {
     font-family: 'DM Sans', Arial, sans-serif;
     color: var(--dark);
     background: var(--white);
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
 }
 
 a {
-    transition: all 0.25s ease;
+    transition: color .25s ease, background .25s ease,
+        border-color .25s ease, transform .25s ease,
+        box-shadow .25s ease;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+img {
+    max-width: 100%;
 }
 
 ::selection {
-    background: var(--blue);
-    color: white;
+    background: var(--gold);
+    color: var(--dark);
 }
 
-
-/* 2. NAVIGATION */
+/* NAVIGATION */
 
 .header {
-    min-height: 86px;
-    padding: 0 8%;
+    min-height: 84px;
+    padding: 0 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
-    background: rgba(255,255,255,0.96);
-    border-bottom: 1px solid rgba(228,234,242,0.8);
+    background: rgba(8, 19, 33, .96);
+    border-bottom: 1px solid rgba(255,255,255,.09);
     position: relative;
-    z-index: 10;
+    z-index: 20;
+    backdrop-filter: blur(16px);
 }
 
 .logo {
-    color: var(--dark);
-    font-size: 30px;
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
     font-weight: 800;
     text-decoration: none;
     letter-spacing: -1.7px;
@@ -75,86 +88,88 @@ a {
 }
 
 .logo span {
-    color: var(--blue);
+    color: var(--gold);
 }
 
 .navigation {
     display: flex;
     align-items: center;
-    gap: 34px;
+    gap: 30px;
 }
 
 .navigation a {
     text-decoration: none;
-    color: #39475a;
+    color: #d3dbe5;
     font-size: 13px;
     font-weight: 700;
 }
 
 .navigation a:hover {
-    color: var(--blue);
+    color: var(--gold-light);
 }
 
 .header-button {
-    background: var(--dark);
-    color: white;
+    background: var(--gold);
+    color: var(--dark);
     text-decoration: none;
-    padding: 14px 23px;
-    border-radius: 8px;
+    padding: 13px 21px;
+    border-radius: 7px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(201,164,92,.18);
 }
 
 .header-button:hover {
-    background: var(--blue);
+    background: var(--gold-light);
     transform: translateY(-2px);
 }
 
-
-/* 3. ALLGEMEINE ELEMENTE */
+/* GENERAL */
 
 .eyebrow {
-    color: var(--blue);
+    color: var(--gold);
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 2.2px;
-    margin-bottom: 22px;
+    letter-spacing: 2.4px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
 }
 
 .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 16px 25px;
-    border-radius: 8px;
+    padding: 15px 25px;
+    border-radius: 7px;
     text-decoration: none;
     font-size: 13px;
-    font-weight: 700;
-    transition: all 0.25s ease;
+    font-weight: 800;
+    border: 1px solid transparent;
+    cursor: pointer;
 }
 
 .button-primary {
-    background: var(--blue);
-    color: white;
-    box-shadow: 0 8px 20px rgba(23,105,224,0.2);
+    background: var(--gold);
+    color: var(--dark);
+    box-shadow: 0 9px 26px rgba(201,164,92,.2);
 }
 
 .button-primary:hover {
-    background: #1056bd;
+    background: var(--gold-light);
     transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(23,105,224,0.28);
+    box-shadow: 0 14px 32px rgba(201,164,92,.27);
 }
 
 .button-outline {
-    background: white;
-    border: 1px solid #d5deeb;
-    color: var(--dark);
+    background: rgba(255,255,255,.04);
+    border-color: rgba(255,255,255,.45);
+    color: var(--white);
 }
 
 .button-outline:hover {
-    border-color: var(--blue);
-    color: var(--blue);
+    border-color: var(--gold);
+    color: var(--gold-light);
     transform: translateY(-3px);
 }
 
@@ -162,88 +177,95 @@ a {
     display: flex;
     flex-wrap: wrap;
     gap: 13px;
-    margin-top: 32px;
+    margin-top: 30px;
 }
 
 .small-note {
     margin-top: 20px;
     font-size: 11px;
-    color: #8a96a5;
+    color: #aab5c3;
 }
 
-
-/* 4. STARTSEITE – HERO */
+/* START PAGE HERO */
 
 .hero {
-    min-height: 650px;
-    padding: 95px 8%;
+    min-height: 680px;
+    padding: 100px 8%;
     background:
-        radial-gradient(
-            circle at 85% 20%,
-            #e1edfc 0,
-            transparent 40%
-        ),
-        linear-gradient(120deg, #f7f9fd, #edf3fb);
-
+        linear-gradient(115deg, rgba(7,17,30,.98) 0%, rgba(10,25,43,.93) 48%, rgba(10,25,43,.55) 100%),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800") center/cover no-repeat;
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.05fr .95fr;
     align-items: center;
-    gap: 60px;
+    gap: 55px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after,
+.business-hero::after,
+.driver-hero::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -160px;
+    top: -190px;
+    border: 1px solid rgba(201,164,92,.18);
+    border-radius: 50%;
+    pointer-events: none;
 }
 
 .hero h1 {
-    font-size: clamp(46px, 5vw, 70px);
-    line-height: 1.08;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(46px, 5.2vw, 72px);
+    line-height: 1.06;
     letter-spacing: -3.8px;
     font-weight: 800;
-    margin-bottom: 27px;
+    margin-bottom: 25px;
+    max-width: 720px;
 }
 
-.hero h1 span {
-    color: var(--blue);
+.hero h1 span,
+.business-hero-content h1 span,
+.driver-hero-content h1 span {
+    color: var(--gold-light);
 }
 
 .hero-text {
-    max-width: 520px;
-    color: var(--text);
+    max-width: 540px;
+    color: #d0d8e2;
     font-size: 17px;
     line-height: 1.9;
 }
 
 .hero-note {
-    margin-top: 25px;
+    margin-top: 24px;
     font-size: 12px;
-    color: #788493;
+    color: #b0bdcb;
 }
 
-
-/* 5. STARTSEITE – FAHRZEUGBILD */
+/* START PAGE IMAGE PANEL */
 
 .hero-visual {
-    min-height: 420px;
+    min-height: 430px;
+    border: 1px solid rgba(255,255,255,.18);
     border-radius: 22px;
     padding: 36px;
     display: flex;
     align-items: flex-end;
     overflow: hidden;
     position: relative;
-
-    background-color: var(--dark);
-
+    background-color: var(--dark-2);
     background-image:
-        linear-gradient(
-            to top,
-            rgba(8,19,34,0.92),
-            rgba(8,19,34,0.02) 85%
-        ),
+        linear-gradient(to top, rgba(5,14,25,.94), rgba(5,14,25,.02) 85%),
         url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1400");
-
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
     box-shadow: var(--shadow);
-    transition: transform 0.4s ease;
+    transition: transform .4s ease;
 }
 
 .hero-visual:hover {
@@ -257,8 +279,9 @@ a {
 .visual-overlay p {
     font-size: 10px;
     letter-spacing: 2px;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 12px;
+    color: var(--gold-light);
 }
 
 .visual-overlay h2 {
@@ -269,40 +292,45 @@ a {
 
 .visual-overlay span {
     font-size: 13px;
-    color: rgba(255,255,255,0.82);
+    color: rgba(255,255,255,.82);
 }
 
-
-/* 6. STARTSEITE – EINLEITUNG */
+/* START INTRO */
 
 .intro {
-    max-width: 900px;
+    max-width: 940px;
     margin: auto;
-    padding: 115px 25px 100px;
+    padding: 115px 25px 95px;
     text-align: center;
 }
 
-.intro h2 {
-    font-size: 43px;
+.intro h2,
+.business-intro h2,
+.driver-intro h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(34px, 4vw, 46px);
     line-height: 1.2;
     letter-spacing: -1.8px;
     margin-bottom: 22px;
 }
 
-.intro h2 span {
-    color: var(--blue);
+.intro h2 span,
+.business-intro h2 span,
+.driver-intro h2 span {
+    color: #a9823d;
 }
 
-.intro > p:last-child {
-    max-width: 700px;
+.intro > p:last-child,
+.business-intro > p:last-child,
+.driver-intro > p:last-child {
+    max-width: 720px;
     margin: auto;
     color: var(--text);
     font-size: 16px;
     line-height: 1.9;
 }
 
-
-/* 7. STARTSEITE – ZIELGRUPPEN */
+/* START TARGET CARDS */
 
 .target-sections {
     padding: 0 8% 110px;
@@ -311,43 +339,54 @@ a {
     gap: 25px;
 }
 
-.target-card {
-    padding: 42px;
-    border: 1px solid var(--border);
+.target-card,
+.business-card,
+.driver-card {
+    padding: 40px;
+    border: 1px solid #e4e8ee;
     border-radius: var(--radius);
     background: white;
-    transition: all 0.3s ease;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
 }
 
-.target-card:hover {
+.target-card:hover,
+.business-card:hover,
+.driver-card:hover {
     transform: translateY(-7px);
-    box-shadow: var(--shadow);
-    border-color: #cbdcf5;
+    box-shadow: 0 22px 55px rgba(9,19,33,.11);
+    border-color: rgba(201,164,92,.65);
 }
 
-.card-number {
-    color: var(--blue);
-    font-size: 11px;
+.card-number,
+.business-card span,
+.driver-card span,
+.benefits-grid span {
+    color: #a9823d;
+    font-size: 23px;
     font-weight: 800;
-    letter-spacing: 1.7px;
-    margin-bottom: 27px;
+    letter-spacing: .5px;
 }
 
-.target-card h3 {
-    font-size: 25px;
-    letter-spacing: -0.5px;
-    margin-bottom: 15px;
+.target-card h3,
+.business-card h3,
+.driver-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    margin: 22px 0 13px;
+    color: var(--dark);
 }
 
-.target-card p {
+.target-card p,
+.business-card p,
+.driver-card p {
     color: var(--text);
     font-size: 14px;
     line-height: 1.9;
-    margin-bottom: 25px;
+    margin-bottom: 23px;
 }
 
 .target-card a {
-    color: var(--blue);
+    color: #987437;
     font-size: 13px;
     font-weight: 800;
     text-decoration: none;
@@ -357,91 +396,192 @@ a {
     color: var(--dark);
 }
 
-
-/* 8. STARTSEITE – ABLAUF */
+/* START PROCESS */
 
 .process {
     padding: 110px 8%;
-    background: var(--light);
+    background: var(--dark);
+    color: white;
     text-align: center;
 }
 
-.process h2 {
-    font-size: 42px;
+.process h2,
+.business-process h2,
+.driver-process h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(32px, 4vw, 43px);
     letter-spacing: -1.5px;
 }
 
 .process-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 35px;
-    margin-top: 65px;
+    gap: 25px;
+    margin-top: 60px;
     text-align: left;
 }
 
 .process-grid > div {
-    padding: 30px;
+    padding: 32px;
     border-radius: 15px;
-    background: white;
-    border: 1px solid var(--border);
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.12);
 }
 
 .process-grid span {
-    color: var(--blue);
-    font-size: 26px;
+    color: var(--gold);
+    font-size: 27px;
     font-weight: 800;
 }
 
 .process-grid h3 {
     margin: 18px 0 12px;
     font-size: 20px;
+    color: white;
 }
 
 .process-grid p {
-    color: var(--text);
+    color: #bdc8d5;
     font-size: 14px;
     line-height: 1.9;
 }
 
-
-/* 9. KONTAKTBEREICHE */
+/* CONTACT SECTIONS */
 
 .contact,
 .business-contact,
 .driver-contact {
-    max-width: 900px;
-    margin: auto;
+    max-width: none;
+    margin: 0;
     padding: 115px 25px;
     text-align: center;
+    color: white;
+    background:
+        linear-gradient(rgba(6,16,29,.91), rgba(6,16,29,.94)),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800") center/cover fixed no-repeat;
+    position: relative;
 }
 
 .contact h2,
 .business-contact h2,
 .driver-contact h2 {
-    font-size: 43px;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(34px, 4vw, 46px);
     letter-spacing: -1.7px;
     line-height: 1.2;
-    margin-bottom: 23px;
+    margin-bottom: 22px;
+    color: white;
 }
 
 .contact > p:not(.eyebrow):not(.small-note),
 .business-contact > p:not(.eyebrow):not(.small-note),
 .driver-contact > p:not(.eyebrow):not(.small-note) {
     max-width: 680px;
-    margin: 0 auto 30px;
-    color: var(--text);
+    margin: 0 auto 28px;
+    color: #d0d8e2;
     font-size: 15px;
     line-height: 1.9;
 }
 
+/* CONTACT FORM – FORMSPREE */
 
-/* 10. FOOTER */
+.business-contact-form {
+    width: 100%;
+    max-width: 680px;
+    margin: 42px auto 0;
+    padding: 36px;
+    text-align: left;
+    background: rgba(12,27,45,.84);
+    border: 1px solid rgba(226,197,139,.28);
+    border-radius: 18px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.32);
+    backdrop-filter: blur(14px);
+}
+
+.business-contact-form .form-group {
+    margin-bottom: 19px;
+}
+
+.business-contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #f3ead8;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.business-contact-form input,
+.business-contact-form select,
+.business-contact-form textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 8px;
+    background: rgba(255,255,255,.07);
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.business-contact-form input::placeholder,
+.business-contact-form textarea::placeholder {
+    color: #9eabba;
+}
+
+.business-contact-form select option {
+    color: #101a2b;
+    background: white;
+}
+
+.business-contact-form input:focus,
+.business-contact-form select:focus,
+.business-contact-form textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,.1);
+    box-shadow: 0 0 0 3px rgba(201,164,92,.12);
+}
+
+.business-contact-form textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.business-contact-form .form-submit {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.business-contact-form .required-note,
+.business-contact-form .privacy-note {
+    color: #b8c2ce;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.business-contact-form .required-note {
+    margin-bottom: 16px;
+}
+
+.business-contact-form .privacy-note {
+    margin-top: 17px;
+}
+
+.business-contact + .small-note,
+.contact .small-note,
+.driver-contact .small-note {
+    color: #b8c2ce;
+}
+
+/* FOOTER */
 
 .footer {
     padding: 55px 8%;
-    background: var(--dark);
+    background: #050d18;
     color: white;
     text-align: center;
+    border-top: 1px solid rgba(201,164,92,.22);
 }
 
 .footer .logo {
@@ -450,144 +590,122 @@ a {
 
 .footer p {
     margin-top: 13px;
-    color: #aab8ca;
+    color: #aab7c6;
     font-size: 13px;
 }
 
 .footer .footer-note {
     margin-top: 25px;
     font-size: 11px;
-    color: #7f8ea3;
+    color: #77869a;
 }
 
+/* BUSINESS PAGE HERO */
 
-/* ==============================================
-   11. UNTERNEHMENSSEITE
-============================================== */
-
-.business-hero {
-    min-height: 630px;
+.business-hero,
+.driver-hero {
+    min-height: 640px;
     padding: 85px 8%;
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.05fr .95fr;
     align-items: center;
     gap: 55px;
-
+    color: white;
+    position: relative;
+    overflow: hidden;
     background:
-        radial-gradient(
-            circle at 85% 20%,
-            #e1edfc 0,
-            transparent 40%
-        ),
-        linear-gradient(120deg, #f7f9fd, #edf3fb);
+        linear-gradient(110deg, rgba(7,17,30,.98), rgba(10,25,43,.88)),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800") center/cover no-repeat;
 }
 
-.business-hero-content h1 {
-    font-size: clamp(43px, 4.5vw, 62px);
-    line-height: 1.1;
+.business-hero-content h1,
+.driver-hero-content h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(43px, 4.7vw, 64px);
+    line-height: 1.08;
     letter-spacing: -2.8px;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
-.business-hero-content h1 span {
-    display: block;
-    color: var(--blue);
-}
-
-.business-description {
-    max-width: 530px;
-    color: var(--text);
+.business-hero-content > p:not(.eyebrow):not(.business-note),
+.driver-hero-content > p:not(.eyebrow):not(.driver-note) {
+    max-width: 540px;
+    color: #d0d8e2;
     font-size: 16px;
     line-height: 1.9;
 }
 
-.business-note {
-    margin-top: 24px;
-    color: #788493;
+.business-note,
+.driver-note {
+    margin-top: 23px;
+    color: #b0bdcb;
     font-size: 12px;
 }
 
+/* BUSINESS AND DRIVER IMAGE PANELS */
 
-/* 12. UNTERNEHMENSSEITE – BILD */
-
-.business-image {
+.business-image,
+.driver-image {
     min-height: 430px;
+    border: 1px solid rgba(255,255,255,.16);
     border-radius: 22px;
     padding: 35px;
     display: flex;
     align-items: flex-end;
     overflow: hidden;
-
-    background-color: var(--dark);
+    background-color: var(--dark-2);
     background-image:
-        linear-gradient(
-            to top,
-            rgba(8,19,34,0.9),
-            rgba(8,19,34,0.02) 85%
-        ),
+        linear-gradient(to top, rgba(5,14,25,.94), rgba(5,14,25,.02) 85%),
         url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1400");
-
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-
     box-shadow: var(--shadow);
 }
 
-.business-image-overlay {
+.driver-image {
+    background-image:
+        linear-gradient(to top, rgba(5,14,25,.94), rgba(5,14,25,.02) 85%),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1400");
+}
+
+.business-image-overlay,
+.driver-image-overlay {
     color: white;
 }
 
-.business-image-overlay p {
+.business-image-overlay p,
+.driver-image-overlay p {
+    color: var(--gold-light);
     font-size: 10px;
     letter-spacing: 2px;
     margin-bottom: 12px;
 }
 
-.business-image-overlay h2 {
+.business-image-overlay h2,
+.driver-image-overlay h2 {
+    font-family: 'Manrope', sans-serif;
     font-size: 29px;
     margin-bottom: 10px;
 }
 
-.business-image-overlay span {
+.business-image-overlay span,
+.driver-image-overlay span {
     font-size: 13px;
-    color: rgba(255,255,255,0.82);
+    color: rgba(255,255,255,.82);
 }
 
-
-/* 13. UNTERNEHMENSSEITE – EINLEITUNG */
+/* BUSINESS / DRIVER INTRO */
 
 .business-intro,
 .driver-intro {
-    max-width: 900px;
+    max-width: 940px;
     margin: auto;
     padding: 110px 25px 75px;
     text-align: center;
 }
 
-.business-intro h2,
-.driver-intro h2 {
-    font-size: 42px;
-    line-height: 1.25;
-    letter-spacing: -1.7px;
-    margin-bottom: 22px;
-}
-
-.business-intro h2 span,
-.driver-intro h2 span {
-    color: var(--blue);
-}
-
-.business-intro > p:last-child,
-.driver-intro > p:last-child {
-    max-width: 700px;
-    margin: auto;
-    color: var(--text);
-    line-height: 1.9;
-}
-
-
-/* 14. UNTERNEHMENSSEITE – ZIELGRUPPEN */
+/* BUSINESS TARGET GROUPS */
 
 .business-groups {
     padding: 0 8% 110px;
@@ -596,111 +714,73 @@ a {
     gap: 23px;
 }
 
-.business-card {
-    padding: 38px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: all 0.3s ease;
-}
-
-.business-card:hover {
-    transform: translateY(-7px);
-    box-shadow: var(--shadow);
-    border-color: #cbdcf5;
-}
-
-.business-card span,
-.benefits-grid span {
-    color: var(--blue);
-    font-size: 24px;
-    font-weight: 800;
-}
-
-.business-card h3 {
-    font-size: 22px;
-    margin: 25px 0 14px;
-}
-
-.business-card p {
-    color: var(--text);
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-
-/* 15. UNTERNEHMENSSEITE – VORTEILE */
+/* BUSINESS BENEFITS */
 
 .business-benefits {
     padding: 110px 8%;
     background:
-        radial-gradient(
-            circle at 90% 10%,
-            rgba(43,105,183,0.24),
-            transparent 40%
-        ),
+        radial-gradient(circle at 90% 10%, rgba(201,164,92,.14), transparent 38%),
         var(--dark);
     color: white;
 }
 
 .business-benefits .eyebrow {
-    color: #80afff;
+    color: var(--gold-light);
 }
 
 .benefits-heading {
     max-width: 760px;
-    margin-bottom: 65px;
+    margin-bottom: 60px;
 }
 
 .benefits-heading h2 {
-    font-size: 43px;
-    line-height: 1.3;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(34px, 4vw, 45px);
+    line-height: 1.25;
     letter-spacing: -1.5px;
 }
 
 .benefits-heading h2 span {
-    color: #80afff;
+    color: var(--gold-light);
 }
 
 .benefits-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 35px;
+    gap: 25px;
 }
 
 .benefits-grid > div {
-    padding: 25px;
-    border: 1px solid rgba(255,255,255,0.12);
+    padding: 29px;
+    border: 1px solid rgba(255,255,255,.13);
     border-radius: 14px;
-    background: rgba(255,255,255,0.035);
+    background: rgba(255,255,255,.045);
 }
 
 .benefits-grid h3 {
     font-size: 19px;
-    margin: 20px 0 12px;
+    margin: 19px 0 12px;
+    color: white;
 }
 
 .benefits-grid p {
-    color: #b7c3d1;
+    color: #bdc8d5;
     font-size: 14px;
     line-height: 1.9;
 }
 
-
-/* 16. UNTERNEHMENSSEITE – ABLAUF */
+/* BUSINESS / DRIVER PROCESS */
 
 .business-process,
 .driver-process {
     padding: 110px 8%;
-    background: var(--light);
+    background: #f2f4f7;
     text-align: center;
 }
 
 .business-process h2,
 .driver-process h2 {
-    font-size: 40px;
-    letter-spacing: -1.5px;
-    margin-bottom: 60px;
+    margin-bottom: 58px;
 }
 
 .business-steps,
@@ -716,20 +796,22 @@ a {
     background: white;
     padding: 32px;
     border-radius: 15px;
-    border: 1px solid var(--border);
+    border: 1px solid #e2e7ed;
+    box-shadow: 0 12px 35px rgba(9,19,33,.045);
 }
 
 .business-steps strong,
 .driver-steps strong {
-    color: var(--blue);
+    color: #a9823d;
     font-size: 27px;
     font-weight: 800;
 }
 
 .business-steps h3,
 .driver-steps h3 {
-    margin: 20px 0 12px;
+    margin: 18px 0 12px;
     font-size: 19px;
+    color: var(--dark);
 }
 
 .business-steps p,
@@ -739,102 +821,7 @@ a {
     line-height: 1.9;
 }
 
-
-/* ==============================================
-   17. FAHRERSEITE
-============================================== */
-
-.driver-hero {
-    min-height: 630px;
-    padding: 85px 8%;
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
-    gap: 55px;
-
-    background:
-        radial-gradient(
-            circle at 85% 20%,
-            #e1edfc 0,
-            transparent 40%
-        ),
-        linear-gradient(120deg, #f7f9fd, #edf3fb);
-}
-
-.driver-hero-content h1 {
-    font-size: clamp(42px, 4.5vw, 60px);
-    line-height: 1.12;
-    letter-spacing: -2.8px;
-    margin-bottom: 25px;
-}
-
-.driver-hero-content h1 span {
-    display: block;
-    color: var(--blue);
-}
-
-.driver-description {
-    max-width: 530px;
-    color: var(--text);
-    font-size: 16px;
-    line-height: 1.9;
-}
-
-.driver-note {
-    margin-top: 24px;
-    font-size: 12px;
-    color: #788493;
-}
-
-
-/* 18. FAHRERSEITE – BILD */
-
-.driver-image {
-    min-height: 430px;
-    padding: 35px;
-    border-radius: 22px;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-
-    background-color: var(--dark);
-    background-image:
-        linear-gradient(
-            to top,
-            rgba(8,19,34,0.9),
-            rgba(8,19,34,0.02) 85%
-        ),
-        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1400");
-
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-
-    box-shadow: var(--shadow);
-}
-
-.driver-image-overlay {
-    color: white;
-}
-
-.driver-image-overlay p {
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.driver-image-overlay h2 {
-    font-size: 29px;
-    margin-bottom: 10px;
-}
-
-.driver-image-overlay span {
-    font-size: 13px;
-    color: rgba(255,255,255,0.82);
-}
-
-
-/* 19. FAHRERSEITE – VORTEILE */
+/* DRIVER BENEFITS */
 
 .driver-benefits {
     padding: 0 8% 110px;
@@ -843,72 +830,37 @@ a {
     gap: 23px;
 }
 
-.driver-card {
-    padding: 38px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: all 0.3s ease;
-}
-
-.driver-card:hover {
-    transform: translateY(-7px);
-    box-shadow: var(--shadow);
-    border-color: #cbdcf5;
-}
-
-.driver-card span {
-    color: var(--blue);
-    font-size: 24px;
-    font-weight: 800;
-}
-
-.driver-card h3 {
-    font-size: 22px;
-    margin: 25px 0 14px;
-}
-
-.driver-card p {
-    color: var(--text);
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-
-/* 20. FAHRERSEITE – VORAUSSETZUNGEN */
+/* DRIVER REQUIREMENTS */
 
 .driver-requirements {
-    max-width: 950px;
+    max-width: 1000px;
     margin: auto;
     padding: 110px 25px;
     text-align: center;
 }
 
 .driver-requirements h2 {
-    font-size: 40px;
-    margin-bottom: 23px;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(32px, 4vw, 42px);
+    margin-bottom: 22px;
 }
 
 .driver-requirements > p:not(.eyebrow) {
-    max-width: 720px;
+    max-width: 740px;
     margin: 0 auto 15px;
     color: var(--text);
     line-height: 1.9;
 }
 
+/* RESPONSIVE – TABLET */
 
-/* ==============================================
-   21. RESPONSIVE DESIGN – TABLET
-============================================== */
-
-@media (max-width: 1000px) {
-
+@media (max-width: 1050px) {
     .header {
-        padding: 20px 5%;
+        padding: 18px 5%;
     }
 
     .navigation {
-        gap: 18px;
+        gap: 17px;
     }
 
     .hero,
@@ -934,18 +886,14 @@ a {
     }
 }
 
-
-/* ==============================================
-   22. RESPONSIVE DESIGN – SMARTPHONE
-============================================== */
+/* RESPONSIVE – MOBILE */
 
 @media (max-width: 800px) {
-
     .header {
         min-height: auto;
-        padding: 20px 6%;
+        padding: 18px 6%;
         flex-wrap: wrap;
-        gap: 17px;
+        gap: 15px;
     }
 
     .logo {
@@ -957,7 +905,7 @@ a {
         width: 100%;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 18px;
+        gap: 13px 19px;
     }
 
     .navigation a {
@@ -975,17 +923,17 @@ a {
         min-height: auto;
         padding: 70px 6%;
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 38px;
     }
 
     .hero h1 {
-        font-size: 48px;
+        font-size: 47px;
         letter-spacing: -2.5px;
     }
 
     .business-hero-content h1,
     .driver-hero-content h1 {
-        font-size: 45px;
+        font-size: 44px;
         letter-spacing: -2px;
     }
 
@@ -998,7 +946,7 @@ a {
     .intro,
     .business-intro,
     .driver-intro {
-        padding: 85px 7%;
+        padding: 82px 7%;
     }
 
     .intro h2,
@@ -1028,7 +976,7 @@ a {
     .business-benefits,
     .business-process,
     .driver-process {
-        padding: 85px 6%;
+        padding: 82px 6%;
     }
 
     .process h2,
@@ -1041,7 +989,8 @@ a {
     .contact,
     .business-contact,
     .driver-contact {
-        padding: 85px 7%;
+        padding: 82px 6%;
+        background-attachment: scroll;
     }
 
     .contact h2,
@@ -1049,21 +998,21 @@ a {
     .driver-contact h2 {
         font-size: 34px;
     }
+
+    .business-contact-form {
+        padding: 25px 20px;
+    }
 }
 
-
-/* ==============================================
-   23. KLEINE SMARTPHONES
-============================================== */
+/* SMALL PHONES */
 
 @media (max-width: 420px) {
-
     .header {
-        padding: 18px 5%;
+        padding: 16px 5%;
     }
 
     .navigation {
-        gap: 12px;
+        gap: 10px 13px;
     }
 
     .navigation a {
@@ -1075,12 +1024,12 @@ a {
     }
 
     .hero h1 {
-        font-size: 41px;
+        font-size: 40px;
     }
 
     .business-hero-content h1,
     .driver-hero-content h1 {
-        font-size: 38px;
+        font-size: 37px;
     }
 
     .hero-text,
@@ -1114,15 +1063,38 @@ a {
     .target-card,
     .business-card,
     .driver-card {
-        padding: 28px;
+        padding: 27px;
+    }
+
+    .business-contact-form {
+        padding: 22px 16px;
     }
 
     .footer {
-        padding: 45px 6%;
+        padding: 43px 6%;
     }
 }
 
+/* ACCESSIBILITY */
 
-/* ==============================================
-   ENDE – MOBILORA PREMIUM DESIGN 2.0
-============================================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* ENDE – MOBILORA PREMIUM DESIGN 3.0 */
