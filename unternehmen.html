@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="de">
 
@@ -8,9 +9,86 @@
 
     <meta name="description" content="MOBILORA – Die digitale Plattform für Fahrzeugüberführungen für Autohäuser, Autovermietungen und Flottenunternehmen.">
 
+    <meta name="theme-color" content="#101820">
+
     <title>Für Unternehmen | MOBILORA</title>
 
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .business-contact-form {
+            width: 100%;
+            max-width: 650px;
+            margin: 40px auto 0;
+            text-align: left;
+        }
+
+        .business-contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .business-contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: inherit;
+        }
+
+        .business-contact-form input,
+        .business-contact-form select,
+        .business-contact-form textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.07);
+            color: inherit;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .business-contact-form select option {
+            color: #101820;
+            background: white;
+        }
+
+        .business-contact-form textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .business-contact-form input:focus,
+        .business-contact-form select:focus,
+        .business-contact-form textarea:focus {
+            outline: 2px solid #c9a45c;
+            outline-offset: 2px;
+        }
+
+        .business-contact-form .form-submit {
+            width: 100%;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .business-contact-form .required-note {
+            font-size: 13px;
+            opacity: 0.75;
+            margin-bottom: 20px;
+        }
+
+        .business-contact-form .privacy-note {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 16px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            .business-contact-form {
+                margin-top: 28px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -25,6 +103,8 @@
 
         <nav class="navigation">
             <a href="index.html">Startseite</a>
+            <a href="unternehmen.html">Für Unternehmen</a>
+            <a href="fahrer.html">Für Fahrer</a>
             <a href="#vorteile">Vorteile</a>
             <a href="#ablauf">Ablauf</a>
             <a href="#kontakt">Kontakt</a>
@@ -252,7 +332,7 @@
         </section>
 
 
-        <!-- KONTAKT -->
+        <!-- KONTAKT UND FORMULAR -->
 
         <section class="business-contact" id="kontakt">
 
@@ -270,10 +350,113 @@
                 gewerblicher Auftraggeber kennenlernen.
             </p>
 
-            <a href="mailto:kontakt@mobilora.de"
-               class="button button-primary">
-                Kontakt aufnehmen
-            </a>
+            <form
+                class="business-contact-form"
+                action="https://formspree.io/f/mzegvgny"
+                method="POST">
+
+                <input
+                    type="hidden"
+                    name="_subject"
+                    value="Neue Unternehmensanfrage – MOBILORA">
+
+                <input
+                    type="hidden"
+                    name="Anfrageart"
+                    value="Unternehmen">
+
+                <div class="form-group">
+                    <label for="company">Unternehmen *</label>
+                    <input
+                        type="text"
+                        id="company"
+                        name="Unternehmen"
+                        placeholder="Name Ihres Unternehmens"
+                        autocomplete="organization"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-person">Ansprechpartner *</label>
+                    <input
+                        type="text"
+                        id="contact-person"
+                        name="Ansprechpartner"
+                        placeholder="Vor- und Nachname"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="business-email">E-Mail-Adresse *</label>
+                    <input
+                        type="email"
+                        id="business-email"
+                        name="email"
+                        placeholder="name@unternehmen.de"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Telefonnummer</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="Telefonnummer"
+                        placeholder="Ihre Telefonnummer"
+                        autocomplete="tel">
+                </div>
+
+                <div class="form-group">
+                    <label for="company-type">Unternehmenstyp *</label>
+
+                    <select
+                        id="company-type"
+                        name="Unternehmenstyp"
+                        required>
+
+                        <option value="">Bitte auswählen</option>
+                        <option value="Autohaus">Autohaus</option>
+                        <option value="Autovermietung">Autovermietung</option>
+                        <option value="Leasingunternehmen">Leasingunternehmen</option>
+                        <option value="Fuhrparkunternehmen">Fuhrparkunternehmen</option>
+                        <option value="Sonstiges">Sonstiges</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Ihre Nachricht *</label>
+
+                    <textarea
+                        id="message"
+                        name="Nachricht"
+                        placeholder="Wie können wir Ihnen weiterhelfen?"
+                        required></textarea>
+                </div>
+
+                <p class="required-note">
+                    * Pflichtfelder
+                </p>
+
+                <button
+                    type="submit"
+                    class="button button-primary form-submit">
+                    Interesse unverbindlich senden
+                </button>
+
+                <p class="privacy-note">
+                    Bitte übermitteln Sie über dieses Formular
+                    zunächst keine vertraulichen oder besonders
+                    schutzbedürftigen Informationen.
+                    Informationen zur Verarbeitung Ihrer Daten
+                    müssen vor dem öffentlichen Einsatz in einer
+                    vollständigen Datenschutzerklärung bereitgestellt
+                    werden.
+                </p>
+
+            </form>
 
             <p class="small-note">
                 Die Plattform ist noch nicht betriebsbereit.
