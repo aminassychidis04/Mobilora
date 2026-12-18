@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOBILORA – Admin Dashboard</title>
+    <meta name="description" content="MOBILORA Verwaltungsbereich">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-body">
+
+    <header class="admin-header">
+        <a href="index.html" class="logo">
+            MOBIL<span>ORA</span>
+        </a>
+
+        <div class="admin-header-right">
+            <span class="admin-status">
+                <span class="status-dot"></span>
+                Admin-Bereich
+            </span>
+            <a href="index.html" class="admin-logout">
+                Website öffnen
+            </a>
+        </div>
+    </header>
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+
+            <div class="admin-profile">
+                <div class="admin-avatar">M</div>
+                <div>
+                    <strong>MOBILORA</strong>
+                    <span>Administration</span>
+                </div>
+            </div>
+
+            <nav class="admin-navigation">
+                <p class="admin-nav-label">HAUPTMENÜ</p>
+
+                <a href="#dashboard" class="admin-nav-link active">
+                    <span>01</span>
+                    Übersicht
+                </a>
+
+                <a href="#auftraege" class="admin-nav-link">
+                    <span>02</span>
+                    Aufträge
+                </a>
+
+                <a href="#fahrer" class="admin-nav-link">
+                    <span>03</span>
+                    Fahrer
+                </a>
+
+                <a href="#unternehmen" class="admin-nav-link">
+                    <span>04</span>
+                    Unternehmen
+                </a>
+
+                <a href="#angebote" class="admin-nav-link">
+                    <span>05</span>
+                    Fahrerangebote
+                </a>
+
+                <p class="admin-nav-label">VERWALTUNG</p>
+
+                <a href="#verifizierung" class="admin-nav-link">
+                    <span>06</span>
+                    Verifizierung
+                </a>
+            </nav>
+
+            <div class="admin-sidebar-bottom">
+                <span class="admin-sidebar-caption">
+                    MOBILORA PREMIUM
+                </span>
+                <span>Die digitale Plattform für Fahrzeugüberführungen</span>
+            </div>
+
+        </aside>
+
+        <main class="admin-main" id="dashboard">
+
+            <div class="admin-topline">
+                <div>
+                    <p class="admin-eyebrow">VERWALTUNGSZENTRALE</p>
+                    <h1>Dashboard</h1>
+                    <p class="admin-subtitle">
+                        Willkommen in deiner MOBILORA Administration.
+                    </p>
+                </div>
+
+                <div class="admin-date">
+                    <span>PLATTFORMSTATUS</span>
+                    <strong>
+                        <span class="status-dot"></span>
+                        Entwicklungsphase
+                    </strong>
+                </div>
+            </div>
+
+            <section class="admin-stats">
+
+                <article class="admin-stat-card">
+                    <span>Aufträge insgesamt</span>
+                    <strong>–</strong>
+                    <small>Alle eingegangenen Aufträge</small>
+                </article>
+
+                <article class="admin-stat-card">
+                    <span>Registrierte Fahrer</span>
+                    <strong>–</strong>
+                    <small>Alle Fahrerprofile</small>
+                </article>
+
+                <article class="admin-stat-card">
+                    <span>Unternehmen</span>
+                    <strong>–</strong>
+                    <small>Registrierte Geschäftskunden</small>
+                </article>
+
+                <article class="admin-stat-card">
+                    <span>Prüfungen offen</span>
+                    <strong>–</strong>
+                    <small>Warten auf deine Freigabe</small>
+                </article>
+
+            </section>
+
+            <section class="admin-welcome-panel">
+                <div>
+                    <p class="admin-eyebrow">MOBILORA CONTROL CENTER</p>
+                    <h2>Du hast die Kontrolle.</h2>
+                    <p>
+                        Prüfe neue Registrierungen, verwalte eingegangene
+                        Aufträge und entscheide selbst, welchen Fahrern
+                        du passende Überführungen anbietest.
+                    </p>
+                </div>
+                <div class="admin-welcome-icon">M</div>
+            </section>
+
+            <section class="admin-content-grid">
+
+                <article class="admin-panel" id="auftraege">
+                    <div class="admin-panel-heading">
+                        <div>
+                            <p class="admin-eyebrow">AUFTRAGSVERWALTUNG</p>
+                            <h2>Neue Aufträge</h2>
+                        </div>
+                        <span class="admin-tag">Eingang</span>
+                    </div>
+
+                    <div class="admin-empty-state">
+                        <div class="admin-empty-icon">01</div>
+                        <h3>Noch keine Aufträge</h3>
+                        <p>
+                            Neue Unternehmensaufträge werden hier
+                            angezeigt, sobald die Plattform verbunden ist.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="admin-panel" id="verifizierung">
+                    <div class="admin-panel-heading">
+                        <div>
+                            <p class="admin-eyebrow">KONTOFREIGABE</p>
+                            <h2>Verifizierungen</h2>
+                        </div>
+                        <span class="admin-tag">Prüfung</span>
+                    </div>
+
+                    <div class="admin-verification-item" id="fahrer">
+                        <div class="admin-item-icon">F</div>
+                        <div>
+                            <strong>Fahrer</strong>
+                            <span>Führerschein und Identität prüfen</span>
+                        </div>
+                        <span class="admin-item-status">Offen</span>
+                    </div>
+
+                    <div class="admin-verification-item" id="unternehmen">
+                        <div class="admin-item-icon">U</div>
+                        <div>
+                            <strong>Unternehmen</strong>
+                            <span>Registrierung kontrollieren</span>
+                        </div>
+                        <span class="admin-item-status">Offen</span>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="admin-panel admin-offers-panel" id="angebote">
+                <div class="admin-panel-heading">
+                    <div>
+                        <p class="admin-eyebrow">FAHRERZUWEISUNG</p>
+                        <h2>Auftragsangebote</h2>
+                    </div>
+                    <span class="admin-tag">Kontrolle durch MOBILORA</span>
+                </div>
+
+                <div class="admin-empty-state">
+                    <div class="admin-empty-icon">02</div>
+                    <h3>Noch keine Angebote</h3>
+                    <p>
+                        Hier kannst du später Fahrer auswählen,
+                        Auftragsangebote versenden und ihre Antworten verfolgen.
+                    </p>
+                </div>
+            </section>
+
+            <footer class="admin-footer">
+                <span>© 2026 MOBILORA</span>
+                <span>Die digitale Plattform für Fahrzeugüberführungen</span>
+                <a href="index.html">Zur öffentlichen Website</a>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>

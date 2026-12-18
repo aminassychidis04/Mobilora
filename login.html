@@ -1,0 +1,877 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | MOBILORA</title>
+
+    <meta name="description" content="Melde dich bei MOBILORA an – der digitalen Plattform für Fahrzeugüberführungen.">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+        }
+
+        body.login-page {
+            margin: 0;
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(5, 10, 20, 0.72),
+                    rgba(5, 10, 20, 0.86)
+                ),
+                url("2.jpg") center center / cover fixed no-repeat;
+
+            color: #f5f5f5;
+            font-family: 'DM Sans', 'Manrope', Arial, sans-serif;
+        }
+
+
+        /* HEADER */
+
+        .login-header {
+            width: 100%;
+            padding: 18px 6%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: rgba(5, 10, 20, 0.68);
+            backdrop-filter: blur(14px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.09);
+        }
+
+
+        .login-logo {
+            display: inline-flex;
+            align-items: center;
+            max-width: 240px;
+        }
+
+
+        .login-logo img {
+            display: block;
+            width: 220px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+
+        .back-link {
+            color: #d7b56d;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+
+        /* MAIN */
+
+        .login-main {
+            width: 100%;
+            max-width: 1050px;
+
+            margin: 0 auto;
+            padding: 55px 22px 70px;
+        }
+
+
+        .login-heading {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+
+        .login-eyebrow {
+            color: #d5ad5b;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+
+        .login-heading h1 {
+            margin: 14px 0;
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.15;
+            color: #ffffff;
+        }
+
+
+        .login-heading h1 span {
+            color: #d5ad5b;
+        }
+
+
+        .login-heading p {
+            color: #d0d5de;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+
+        /* ROLE TABS */
+
+        .login-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+
+        .login-tab {
+            padding: 17px 12px;
+
+            border: 1px solid rgba(213, 173, 91, 0.3);
+            border-radius: 12px;
+
+            background: rgba(8, 14, 25, 0.88);
+
+            color: #c4c9d2;
+            font-size: 14px;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+
+        .login-tab:hover,
+        .login-tab.active {
+            background: rgba(213, 173, 91, 0.17);
+            border-color: #d5ad5b;
+            color: #e4c47f;
+
+            box-shadow: 0 0 20px rgba(213, 173, 91, 0.1);
+        }
+
+
+        /* LOGIN CARD */
+
+        .login-card {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 38px;
+
+            border: 1px solid rgba(213, 173, 91, 0.3);
+            border-radius: 18px;
+
+            background: rgba(10, 17, 29, 0.95);
+
+            backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 25px 80px rgba(0,0,0,0.55),
+                0 0 35px rgba(213, 173, 91, 0.06);
+        }
+
+
+        .login-card h2 {
+            margin: 0 0 9px;
+            color: #ffffff;
+            font-size: 25px;
+        }
+
+
+        .login-card > p {
+            margin: 0 0 28px;
+            color: #aab4c3;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+        /* FORM */
+
+        .login-form-group {
+            margin-bottom: 19px;
+        }
+
+
+        .login-form-group label {
+            display: block;
+            margin-bottom: 9px;
+
+            color: #e5e8ed;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+
+        .login-form-group input {
+            width: 100%;
+            padding: 14px 15px;
+
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 9px;
+
+            outline: none;
+
+            background: rgba(5, 12, 23, 0.96);
+            color: #ffffff;
+
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+
+        .login-form-group input:focus {
+            border-color: #d5ad5b;
+            box-shadow: 0 0 12px rgba(213, 173, 91, 0.12);
+        }
+
+
+        .login-form-group input::placeholder {
+            color: #687386;
+        }
+
+
+        /* OPTIONS */
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+
+            margin: 5px 0 24px;
+            font-size: 12px;
+        }
+
+
+        .remember-option {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #aab1bd;
+        }
+
+
+        .remember-option input {
+            accent-color: #d5ad5b;
+        }
+
+
+        .forgot-link {
+            color: #d5ad5b;
+            text-decoration: none;
+        }
+
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+
+        /* LOGIN BUTTON */
+
+        .login-submit {
+            width: 100%;
+            padding: 15px;
+
+            border: none;
+            border-radius: 9px;
+
+            background: linear-gradient(135deg, #e1c17d, #b78a3e);
+
+            color: #111827;
+            font-size: 14px;
+            font-weight: 800;
+
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+
+        .login-submit:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 25px rgba(213, 173, 91, 0.25);
+        }
+
+
+        /* DIVIDER */
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin: 25px 0;
+
+            color: #8791a1;
+            font-size: 12px;
+        }
+
+
+        .login-divider::before,
+        .login-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.12);
+        }
+
+
+        /* REGISTRATION */
+
+        .register-text {
+            text-align: center;
+            color: #aab1bd;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        .register-text a {
+            color: #d5ad5b;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+
+        .register-text a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* SECURITY */
+
+        .login-security {
+            max-width: 520px;
+            margin: 25px auto 0;
+
+            text-align: center;
+            color: #c0c7d2;
+
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+
+        /* MESSAGE */
+
+        .login-message {
+            display: none;
+            margin-top: 18px;
+            padding: 12px;
+
+            border: 1px solid rgba(213,173,91,0.3);
+            border-radius: 8px;
+
+            color: #e4c47f;
+            background: rgba(213,173,91,0.08);
+
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+
+        /* FOOTER */
+
+        .login-footer {
+            padding: 24px;
+
+            background: rgba(5, 10, 20, 0.82);
+
+            border-top: 1px solid rgba(255,255,255,0.08);
+
+            text-align: center;
+            color: #a1aaba;
+
+            font-size: 12px;
+        }
+
+
+        .login-footer a {
+            margin: 0 8px;
+            color: #c5a35e;
+            text-decoration: none;
+        }
+
+
+        .login-footer a:hover {
+            color: #ffffff;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            body.login-page {
+                background-attachment: scroll;
+            }
+
+            .login-header {
+                padding: 17px 5%;
+            }
+
+            .login-logo {
+                max-width: 165px;
+            }
+
+            .login-logo img {
+                width: 155px;
+            }
+
+            .back-link {
+                font-size: 12px;
+            }
+
+            .login-main {
+                padding: 40px 16px 55px;
+            }
+
+            .login-tabs {
+                gap: 7px;
+            }
+
+            .login-tab {
+                padding: 13px 5px;
+                font-size: 11px;
+            }
+
+            .login-card {
+                padding: 25px 20px;
+            }
+
+            .login-options {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="login-page">
+
+
+    <!-- HEADER -->
+
+    <header class="login-header">
+
+        <a href="index.html" class="login-logo">
+
+            <img
+                src="1 (2).png"
+                alt="MOBILORA Logo">
+
+        </a>
+
+
+        <a href="index.html" class="back-link">
+            ← Zur Startseite
+        </a>
+
+    </header>
+
+
+
+    <!-- MAIN -->
+
+    <main class="login-main">
+
+
+        <!-- HEADING -->
+
+        <section class="login-heading">
+
+            <div class="login-eyebrow">
+                MOBILORA Plattform
+            </div>
+
+
+            <h1>
+                Willkommen <span>zurück.</span>
+            </h1>
+
+
+            <p>
+                Melde dich in deinem persönlichen MOBILORA-Bereich an.
+            </p>
+
+        </section>
+
+
+
+        <!-- USER SELECTION -->
+
+        <div class="login-tabs">
+
+            <button
+                type="button"
+                class="login-tab active"
+                data-role="business"
+                aria-pressed="true">
+
+                Unternehmen
+
+            </button>
+
+
+            <button
+                type="button"
+                class="login-tab"
+                data-role="driver"
+                aria-pressed="false">
+
+                Fahrer
+
+            </button>
+
+
+            <button
+                type="button"
+                class="login-tab"
+                data-role="admin"
+                aria-pressed="false">
+
+                Administration
+
+            </button>
+
+        </div>
+
+
+
+        <!-- LOGIN CARD -->
+
+        <section class="login-card">
+
+
+            <h2 id="login-title">
+                Unternehmens-Login
+            </h2>
+
+
+            <p id="login-description">
+                Melde dich mit deinen Unternehmens-Zugangsdaten an.
+            </p>
+
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="login-form">
+
+                <input
+                    type="hidden"
+                    id="login-role"
+                    name="role"
+                    value="business">
+
+
+                <div class="login-form-group">
+
+                    <label for="login-email">
+                        E-Mail-Adresse
+                    </label>
+
+
+                    <input
+                        type="email"
+                        id="login-email"
+                        name="email"
+                        placeholder="name@unternehmen.de"
+                        autocomplete="username"
+                        required>
+
+                </div>
+
+
+
+                <div class="login-form-group">
+
+                    <label for="login-password">
+                        Passwort
+                    </label>
+
+
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        placeholder="Dein Passwort"
+                        autocomplete="current-password"
+                        required>
+
+                </div>
+
+
+
+                <!-- OPTIONS -->
+
+                <div class="login-options">
+
+
+                    <label class="remember-option">
+
+                        <input
+                            type="checkbox"
+                            name="remember">
+
+                        Angemeldet bleiben
+
+                    </label>
+
+
+
+                    <a
+                        href="passwort-vergessen.html"
+                        class="forgot-link">
+
+                        Passwort vergessen?
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="login-submit">
+
+                    Sicher anmelden
+
+                </button>
+
+
+
+                <div
+                    class="login-message"
+                    id="login-message"
+                    role="status">
+
+                </div>
+
+
+            </form>
+
+
+
+            <div class="login-divider">
+                Noch kein Konto?
+            </div>
+
+
+
+            <div class="register-text" id="register-text">
+
+                Du möchtest MOBILORA nutzen?
+
+                <a href="unternehmen.html#kontakt">
+                    Jetzt registrieren
+                </a>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- SECURITY NOTICE -->
+
+        <div class="login-security">
+
+            Deine Zugangsdaten werden vertraulich behandelt.
+
+            Der Login-Bereich wird erst nach Einrichtung einer
+            sicheren Benutzerverwaltung mit Backend und Datenbank
+            funktionsfähig.
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="login-footer">
+
+        © 2026 MOBILORA – Alle Rechte vorbehalten.
+
+        <br><br>
+
+        <a href="impressum.html">
+            Impressum
+        </a>
+
+
+        <a href="datenschutz.html">
+            Datenschutz
+        </a>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const loginTabs = document.querySelectorAll(".login-tab");
+
+        const loginTitle = document.getElementById("login-title");
+
+        const loginDescription = document.getElementById("login-description");
+
+        const loginRole = document.getElementById("login-role");
+
+        const registerText = document.getElementById("register-text");
+
+        const loginMessage = document.getElementById("login-message");
+
+
+        const roleSettings = {
+
+
+            business: {
+
+                title: "Unternehmens-Login",
+
+                description:
+                    "Melde dich mit deinen Unternehmens-Zugangsdaten an.",
+
+                register:
+                    'Du möchtest MOBILORA nutzen? <a href="unternehmen.html#kontakt">Jetzt registrieren</a>'
+
+            },
+
+
+            driver: {
+
+                title: "Fahrer-Login",
+
+                description:
+                    "Melde dich in deinem persönlichen Fahrerbereich an.",
+
+                register:
+                    'Du möchtest Fahrer werden? <a href="fahrer.html#kontakt">Jetzt registrieren</a>'
+
+            },
+
+
+            admin: {
+
+                title: "Administrator-Login",
+
+                description:
+                    "Geschützter Zugang zum MOBILORA Verwaltungsbereich.",
+
+                register:
+                    "Der Administratorzugang ist ausschließlich für autorisierte MOBILORA-Administratoren vorgesehen."
+
+            }
+
+        };
+
+
+
+        /* ROLE SWITCHING */
+
+        loginTabs.forEach(function(tab) {
+
+
+            tab.addEventListener("click", function() {
+
+
+                const selectedRole = tab.dataset.role;
+
+
+                loginTabs.forEach(function(item) {
+
+                    item.classList.remove("active");
+
+                    item.setAttribute("aria-pressed", "false");
+
+                });
+
+
+                tab.classList.add("active");
+
+                tab.setAttribute("aria-pressed", "true");
+
+
+                loginTitle.textContent =
+                    roleSettings[selectedRole].title;
+
+
+                loginDescription.textContent =
+                    roleSettings[selectedRole].description;
+
+
+                loginRole.value = selectedRole;
+
+
+                registerText.innerHTML =
+                    roleSettings[selectedRole].register;
+
+
+                loginMessage.style.display = "none";
+
+            });
+
+        });
+
+
+
+        /* LOGIN SUBMISSION */
+
+        document.getElementById("login-form").addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                loginMessage.textContent =
+                    "Der Login ist noch nicht mit einer Benutzerverwaltung verbunden. " +
+                    "Es wurde keine Anmeldung durchgeführt.";
+
+
+                loginMessage.style.display = "block";
+
+            }
+
+        );
+
+    </script>
+
+
+</body>
+
+</html>
