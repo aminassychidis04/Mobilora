@@ -4,42 +4,703 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>MOBILORA – Admin Dashboard</title>
     <meta name="description" content="MOBILORA Verwaltungsbereich">
+
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =========================================
+           MOBILORA ADMIN PREMIUM DASHBOARD
+        ========================================= */
+
+        :root {
+            --admin-bg: #080f1c;
+            --admin-sidebar: #0c1626;
+            --admin-panel: #111e30;
+            --admin-panel-light: #17263a;
+            --admin-border: rgba(255,255,255,.08);
+            --admin-gold: #d6ad60;
+            --admin-gold-light: #f0d69b;
+            --admin-text: #f4f6fa;
+            --admin-muted: #93a0b4;
+            --admin-green: #45c58a;
+            --admin-red: #e16d75;
+            --admin-orange: #e6a957;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body.admin-body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--admin-bg);
+            color: var(--admin-text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .admin-sidebar {
+            width: 265px;
+            min-width: 265px;
+            background: var(--admin-sidebar);
+            border-right: 1px solid var(--admin-border);
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 8px 30px;
+            border-bottom: 1px solid var(--admin-border);
+        }
+
+        .admin-brand img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+        }
+
+        .admin-brand strong {
+            display: block;
+            font-size: 19px;
+            letter-spacing: 1.5px;
+        }
+
+        .admin-brand strong span {
+            color: var(--admin-gold);
+        }
+
+        .admin-brand small {
+            display: block;
+            margin-top: 5px;
+            color: var(--admin-muted);
+            font-size: 10px;
+            letter-spacing: 1.4px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 25px 8px;
+            border-bottom: 1px solid var(--admin-border);
+        }
+
+        .admin-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg,#d6ad60,#87652c);
+            color: #111827;
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        .admin-profile strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .admin-profile span {
+            display: block;
+            color: var(--admin-muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .admin-nav-label {
+            color: #68788e;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 28px 10px 12px;
+        }
+
+        .admin-navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .admin-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 12px;
+            border-radius: 10px;
+            color: #aab6c8;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .2s ease;
+        }
+
+        .admin-nav-link span {
+            color: #63748b;
+            font-size: 10px;
+            width: 19px;
+        }
+
+        .admin-nav-link:hover,
+        .admin-nav-link.active {
+            background: rgba(214,173,96,.12);
+            color: var(--admin-gold-light);
+        }
+
+        .admin-nav-link.active {
+            border-left: 3px solid var(--admin-gold);
+        }
+
+        .admin-sidebar-bottom {
+            margin-top: auto;
+            padding: 20px 8px 0;
+            border-top: 1px solid var(--admin-border);
+        }
+
+        .admin-sidebar-bottom strong {
+            display: block;
+            color: var(--admin-gold);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .admin-sidebar-bottom p {
+            color: #718198;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        /* MAIN */
+
+        .admin-main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px 38px;
+            max-width: 1700px;
+            margin: 0 auto;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--admin-border);
+            margin-bottom: 35px;
+        }
+
+        .admin-header .logo {
+            font-size: 21px;
+            text-decoration: none;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .admin-header .logo span {
+            color: var(--admin-gold);
+        }
+
+        .admin-header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .admin-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--admin-muted);
+            font-size: 12px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--admin-green);
+            display: inline-block;
+        }
+
+        .admin-logout {
+            color: var(--admin-gold-light);
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .admin-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .admin-eyebrow {
+            color: var(--admin-gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin: 0 0 12px;
+        }
+
+        .admin-topline h1 {
+            font-size: clamp(29px,4vw,39px);
+            margin: 0;
+            letter-spacing: -.8px;
+        }
+
+        .admin-subtitle {
+            color: var(--admin-muted);
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .admin-date {
+            background: var(--admin-panel);
+            border: 1px solid var(--admin-border);
+            border-radius: 12px;
+            padding: 14px 18px;
+        }
+
+        .admin-date span {
+            display: block;
+            color: var(--admin-muted);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .admin-date strong {
+            font-size: 12px;
+        }
+
+        /* STATISTICS */
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .admin-stat-card {
+            position: relative;
+            overflow: hidden;
+            padding: 22px;
+            background: linear-gradient(145deg,#14243a,#0f1b2c);
+            border: 1px solid var(--admin-border);
+            border-radius: 15px;
+        }
+
+        .admin-stat-card::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(214,173,96,.07);
+            right: -40px;
+            top: -40px;
+        }
+
+        .admin-stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-stat-icon {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            background: rgba(214,173,96,.12);
+            border-radius: 10px;
+            color: var(--admin-gold);
+            font-size: 16px;
+        }
+
+        .admin-stat-card > span {
+            display: block;
+            color: var(--admin-muted);
+            font-size: 11px;
+            margin-top: 18px;
+        }
+
+        .admin-stat-card strong {
+            display: block;
+            font-size: 30px;
+            margin-top: 7px;
+        }
+
+        .admin-stat-card small {
+            display: block;
+            color: #74849b;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        /* WELCOME */
+
+        .admin-welcome-panel {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            background: linear-gradient(110deg,#172b43,#101d30);
+            border: 1px solid rgba(214,173,96,.2);
+            border-radius: 16px;
+        }
+
+        .admin-welcome-panel h2 {
+            font-size: 24px;
+            margin: 0 0 12px;
+        }
+
+        .admin-welcome-panel p:not(.admin-eyebrow) {
+            color: #aab6c8;
+            font-size: 12px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0;
+        }
+
+        .admin-welcome-icon {
+            font-size: 68px;
+            font-weight: 900;
+            color: rgba(214,173,96,.25);
+            padding: 0 25px;
+        }
+
+        /* PANELS */
+
+        .admin-content-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .admin-panel {
+            background: var(--admin-panel);
+            border: 1px solid var(--admin-border);
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 22px;
+            min-width: 0;
+        }
+
+        .admin-panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .admin-panel-heading h2 {
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .admin-panel-heading .admin-eyebrow {
+            margin-bottom: 8px;
+        }
+
+        .admin-tag {
+            padding: 7px 10px;
+            border-radius: 7px;
+            background: rgba(214,173,96,.12);
+            color: var(--admin-gold-light);
+            font-size: 9px;
+            letter-spacing: .5px;
+        }
+
+        .admin-empty-state {
+            text-align: center;
+            padding: 30px 15px;
+            border: 1px dashed rgba(255,255,255,.12);
+            border-radius: 12px;
+        }
+
+        .admin-empty-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(214,173,96,.1);
+            color: var(--admin-gold);
+            margin: 0 auto 15px;
+            font-weight: 700;
+        }
+
+        .admin-empty-state h3 {
+            font-size: 14px;
+            margin: 0 0 8px;
+        }
+
+        .admin-empty-state p {
+            color: var(--admin-muted);
+            font-size: 11px;
+            line-height: 1.7;
+            max-width: 340px;
+            margin: 0 auto;
+        }
+
+        /* VERIFICATION */
+
+        .admin-verification-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--admin-border);
+        }
+
+        .admin-verification-item:last-child {
+            border-bottom: 0;
+        }
+
+        .admin-item-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: rgba(214,173,96,.12);
+            color: var(--admin-gold);
+            font-weight: 700;
+        }
+
+        .admin-verification-item strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .admin-verification-item span:not(.admin-item-status) {
+            display: block;
+            color: var(--admin-muted);
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .admin-item-status {
+            margin-left: auto;
+            color: var(--admin-orange);
+            font-size: 10px;
+            background: rgba(230,169,87,.1);
+            padding: 6px 9px;
+            border-radius: 6px;
+        }
+
+        /* TABLE */
+
+        .admin-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .admin-table th {
+            text-align: left;
+            color: #8291a7;
+            font-size: 10px;
+            letter-spacing: .8px;
+            font-weight: 600;
+            padding: 13px 12px;
+            border-bottom: 1px solid var(--admin-border);
+        }
+
+        .admin-table td {
+            padding: 16px 12px;
+            border-bottom: 1px solid var(--admin-border);
+            font-size: 11px;
+            color: #c4cedc;
+        }
+
+        .admin-table tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .admin-table-empty {
+            text-align: center;
+            padding: 30px !important;
+            color: var(--admin-muted) !important;
+        }
+
+        /* FOOTER */
+
+        .admin-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 25px 0 5px;
+            border-top: 1px solid var(--admin-border);
+            color: #75849a;
+            font-size: 10px;
+        }
+
+        .admin-footer a {
+            color: var(--admin-gold);
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .admin-stats {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .admin-content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .admin-layout {
+                display: block;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+                min-width: 0;
+                padding: 15px;
+            }
+
+            .admin-brand {
+                padding-bottom: 15px;
+            }
+
+            .admin-profile {
+                padding: 15px 8px;
+            }
+
+            .admin-navigation {
+                display: grid;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .admin-nav-label {
+                grid-column: 1 / -1;
+                margin-top: 16px;
+            }
+
+            .admin-sidebar-bottom {
+                display: none;
+            }
+
+            .admin-main {
+                padding: 25px 16px;
+            }
+
+            .admin-header {
+                margin-bottom: 25px;
+            }
+
+            .admin-topline {
+                display: block;
+            }
+
+            .admin-date {
+                display: inline-block;
+                margin-top: 15px;
+            }
+
+            .admin-welcome-panel {
+                padding: 22px;
+            }
+
+            .admin-welcome-icon {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .admin-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .admin-stat-card {
+                padding: 15px;
+            }
+
+            .admin-stat-card strong {
+                font-size: 24px;
+            }
+
+            .admin-navigation {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .admin-panel {
+                padding: 17px;
+            }
+
+            .admin-header-right {
+                gap: 10px;
+            }
+        }
+    </style>
 </head>
 
 <body class="admin-body">
 
-    <header class="admin-header">
-        <a href="index.html" class="logo">
-            MOBIL<span>ORA</span>
-        </a>
-
-        <div class="admin-header-right">
-            <span class="admin-status">
-                <span class="status-dot"></span>
-                Admin-Bereich
-            </span>
-            <a href="index.html" class="admin-logout">
-                Website öffnen
-            </a>
-        </div>
-    </header>
-
     <div class="admin-layout">
 
+        <!-- =================================
+             SEITENLEISTE
+        ================================== -->
+
         <aside class="admin-sidebar">
+
+            <a href="index.html" class="admin-brand">
+                <img src="1 (2).png" alt="MOBILORA Logo">
+                <div>
+                    <strong>MOBIL<span>ORA</span></strong>
+                    <small>ADMIN CONTROL CENTER</small>
+                </div>
+            </a>
 
             <div class="admin-profile">
                 <div class="admin-avatar">M</div>
                 <div>
-                    <strong>MOBILORA</strong>
+                    <strong>MOBILORA ADMIN</strong>
                     <span>Administration</span>
                 </div>
             </div>
 
             <nav class="admin-navigation">
+
                 <p class="admin-nav-label">HAUPTMENÜ</p>
 
                 <a href="#dashboard" class="admin-nav-link active">
@@ -73,25 +734,65 @@
                     <span>06</span>
                     Verifizierung
                 </a>
+
+                <a href="#aktivitaeten" class="admin-nav-link">
+                    <span>07</span>
+                    Aktivitäten
+                </a>
+
             </nav>
 
             <div class="admin-sidebar-bottom">
-                <span class="admin-sidebar-caption">
-                    MOBILORA PREMIUM
-                </span>
-                <span>Die digitale Plattform für Fahrzeugüberführungen</span>
+                <strong>MOBILORA PREMIUM</strong>
+                <p>
+                    Die digitale Plattform für Fahrzeugüberführungen.
+                    Alle Verwaltungsbereiche an einem Ort.
+                </p>
             </div>
 
         </aside>
 
+
+        <!-- =================================
+             HAUPTBEREICH
+        ================================== -->
+
         <main class="admin-main" id="dashboard">
 
-            <div class="admin-topline">
+            <header class="admin-header">
+
+                <a href="index.html" class="logo">
+                    MOBIL<span>ORA</span>
+                </a>
+
+                <div class="admin-header-right">
+
+                    <span class="admin-status">
+                        <span class="status-dot"></span>
+                        Entwicklungsphase
+                    </span>
+
+                    <a href="index.html" class="admin-logout">
+                        Website öffnen →
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- WILLKOMMEN -->
+
+            <section class="admin-topline">
+
                 <div>
                     <p class="admin-eyebrow">VERWALTUNGSZENTRALE</p>
+
                     <h1>Dashboard</h1>
+
                     <p class="admin-subtitle">
-                        Willkommen in deiner MOBILORA Administration.
+                        Willkommen zurück bei MOBILORA.
+                        Hier verwaltest du deine gesamte Plattform.
                     </p>
                 </div>
 
@@ -102,126 +803,295 @@
                         Entwicklungsphase
                     </strong>
                 </div>
-            </div>
+
+            </section>
+
+
+            <!-- KENNZAHLEN -->
 
             <section class="admin-stats">
 
                 <article class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <div class="admin-stat-icon">↗</div>
+                    </div>
+
                     <span>Aufträge insgesamt</span>
                     <strong>–</strong>
                     <small>Alle eingegangenen Aufträge</small>
+
                 </article>
 
+
                 <article class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <div class="admin-stat-icon">F</div>
+                    </div>
+
                     <span>Registrierte Fahrer</span>
                     <strong>–</strong>
                     <small>Alle Fahrerprofile</small>
+
                 </article>
 
+
                 <article class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <div class="admin-stat-icon">U</div>
+                    </div>
+
                     <span>Unternehmen</span>
                     <strong>–</strong>
                     <small>Registrierte Geschäftskunden</small>
+
                 </article>
 
+
                 <article class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <div class="admin-stat-icon">✓</div>
+                    </div>
+
                     <span>Prüfungen offen</span>
                     <strong>–</strong>
                     <small>Warten auf deine Freigabe</small>
+
                 </article>
 
             </section>
 
+
+            <!-- WILLKOMMEN PANEL -->
+
             <section class="admin-welcome-panel">
+
                 <div>
-                    <p class="admin-eyebrow">MOBILORA CONTROL CENTER</p>
+
+                    <p class="admin-eyebrow">
+                        MOBILORA CONTROL CENTER
+                    </p>
+
                     <h2>Du hast die Kontrolle.</h2>
+
                     <p>
                         Prüfe neue Registrierungen, verwalte eingegangene
                         Aufträge und entscheide selbst, welchen Fahrern
                         du passende Überführungen anbietest.
                     </p>
+
                 </div>
+
                 <div class="admin-welcome-icon">M</div>
+
             </section>
+
+
+            <!-- AUFTRÄGE UND VERIFIZIERUNG -->
 
             <section class="admin-content-grid">
 
+
                 <article class="admin-panel" id="auftraege">
+
                     <div class="admin-panel-heading">
+
                         <div>
-                            <p class="admin-eyebrow">AUFTRAGSVERWALTUNG</p>
+                            <p class="admin-eyebrow">
+                                AUFTRAGSVERWALTUNG
+                            </p>
+
                             <h2>Neue Aufträge</h2>
                         </div>
-                        <span class="admin-tag">Eingang</span>
+
+                        <span class="admin-tag">
+                            EINGANG
+                        </span>
+
                     </div>
 
                     <div class="admin-empty-state">
+
                         <div class="admin-empty-icon">01</div>
+
                         <h3>Noch keine Aufträge</h3>
+
                         <p>
-                            Neue Unternehmensaufträge werden hier
-                            angezeigt, sobald die Plattform verbunden ist.
+                            Neue Unternehmensaufträge werden hier angezeigt,
+                            sobald die Plattform mit der Datenbank verbunden ist.
                         </p>
+
                     </div>
+
                 </article>
 
+
                 <article class="admin-panel" id="verifizierung">
+
                     <div class="admin-panel-heading">
+
                         <div>
-                            <p class="admin-eyebrow">KONTOFREIGABE</p>
+                            <p class="admin-eyebrow">
+                                KONTOFREIGABE
+                            </p>
+
                             <h2>Verifizierungen</h2>
                         </div>
-                        <span class="admin-tag">Prüfung</span>
+
+                        <span class="admin-tag">
+                            PRÜFUNG
+                        </span>
+
                     </div>
 
+
                     <div class="admin-verification-item" id="fahrer">
+
                         <div class="admin-item-icon">F</div>
+
                         <div>
                             <strong>Fahrer</strong>
                             <span>Führerschein und Identität prüfen</span>
                         </div>
-                        <span class="admin-item-status">Offen</span>
+
+                        <span class="admin-item-status">
+                            Offen
+                        </span>
+
                     </div>
 
+
                     <div class="admin-verification-item" id="unternehmen">
+
                         <div class="admin-item-icon">U</div>
+
                         <div>
                             <strong>Unternehmen</strong>
                             <span>Registrierung kontrollieren</span>
                         </div>
-                        <span class="admin-item-status">Offen</span>
+
+                        <span class="admin-item-status">
+                            Offen
+                        </span>
+
                     </div>
+
                 </article>
 
             </section>
 
+
+            <!-- AUFTRAGSANGEBOTE -->
+
             <section class="admin-panel admin-offers-panel" id="angebote">
+
                 <div class="admin-panel-heading">
+
                     <div>
-                        <p class="admin-eyebrow">FAHRERZUWEISUNG</p>
+                        <p class="admin-eyebrow">
+                            FAHRERZUWEISUNG
+                        </p>
+
                         <h2>Auftragsangebote</h2>
                     </div>
-                    <span class="admin-tag">Kontrolle durch MOBILORA</span>
+
+                    <span class="admin-tag">
+                        KONTROLLE DURCH MOBILORA
+                    </span>
+
                 </div>
 
+
                 <div class="admin-empty-state">
+
                     <div class="admin-empty-icon">02</div>
+
                     <h3>Noch keine Angebote</h3>
+
                     <p>
                         Hier kannst du später Fahrer auswählen,
                         Auftragsangebote versenden und ihre Antworten verfolgen.
+                        Du behältst jederzeit die Kontrolle über die Zuweisung.
                     </p>
+
                 </div>
+
             </section>
 
+
+            <!-- AKTIVITÄTEN -->
+
+            <section class="admin-panel" id="aktivitaeten">
+
+                <div class="admin-panel-heading">
+
+                    <div>
+                        <p class="admin-eyebrow">
+                            PLATTFORMÜBERSICHT
+                        </p>
+
+                        <h2>Letzte Aktivitäten</h2>
+                    </div>
+
+                    <span class="admin-tag">
+                        LIVE NACH ANBINDUNG
+                    </span>
+
+                </div>
+
+
+                <div class="admin-table-wrap">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>AKTIVITÄT</th>
+                                <th>BEREICH</th>
+                                <th>STATUS</th>
+                                <th>ZEITPUNKT</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td colspan="4" class="admin-table-empty">
+                                    Noch keine Aktivitäten vorhanden.
+                                    Die Anzeige wird nach der Datenbankanbindung aktiviert.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
             <footer class="admin-footer">
+
                 <span>© 2026 MOBILORA</span>
-                <span>Die digitale Plattform für Fahrzeugüberführungen</span>
-                <a href="index.html">Zur öffentlichen Website</a>
+
+                <span>
+                    Die digitale Plattform für Fahrzeugüberführungen
+                </span>
+
+                <a href="index.html">
+                    Zur öffentlichen Website
+                </a>
+
             </footer>
 
         </main>
+
     </div>
 
 </body>

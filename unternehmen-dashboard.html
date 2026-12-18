@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOBILORA – Unternehmensportal</title>
+    <meta name="description" content="Unternehmensportal von MOBILORA">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --company-bg: #080f1c;
+            --company-sidebar: #0c1626;
+            --company-panel: #111e30;
+            --company-border: rgba(255,255,255,.08);
+            --company-gold: #d6ad60;
+            --company-gold-light: #f0d69b;
+            --company-text: #f4f6fa;
+            --company-muted: #93a0b4;
+            --company-green: #45c58a;
+            --company-orange: #e6a957;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body.company-body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--company-bg);
+            color: var(--company-text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .company-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .company-sidebar {
+            width: 265px;
+            min-width: 265px;
+            background: var(--company-sidebar);
+            border-right: 1px solid var(--company-border);
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .company-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 8px 30px;
+            border-bottom: 1px solid var(--company-border);
+            text-decoration: none;
+            color: white;
+        }
+
+        .company-brand img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+        }
+
+        .company-brand strong {
+            display: block;
+            font-size: 19px;
+            letter-spacing: 1.5px;
+        }
+
+        .company-brand strong span {
+            color: var(--company-gold);
+        }
+
+        .company-brand small {
+            display: block;
+            margin-top: 5px;
+            color: var(--company-muted);
+            font-size: 10px;
+            letter-spacing: 1.4px;
+        }
+
+        .company-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 25px 8px;
+            border-bottom: 1px solid var(--company-border);
+        }
+
+        .company-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg,#d6ad60,#87652c);
+            color: #111827;
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        .company-profile strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .company-profile span {
+            display: block;
+            color: var(--company-muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .company-nav-label {
+            color: #68788e;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 28px 10px 12px;
+        }
+
+        .company-navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .company-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 12px;
+            border-radius: 10px;
+            color: #aab6c8;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .2s ease;
+        }
+
+        .company-nav-link span {
+            color: #63748b;
+            font-size: 10px;
+            width: 19px;
+        }
+
+        .company-nav-link:hover,
+        .company-nav-link.active {
+            background: rgba(214,173,96,.12);
+            color: var(--company-gold-light);
+        }
+
+        .company-nav-link.active {
+            border-left: 3px solid var(--company-gold);
+        }
+
+        .company-sidebar-bottom {
+            margin-top: auto;
+            padding: 20px 8px 0;
+            border-top: 1px solid var(--company-border);
+        }
+
+        .company-sidebar-bottom strong {
+            display: block;
+            color: var(--company-gold);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .company-sidebar-bottom p {
+            color: #718198;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        /* MAIN */
+
+        .company-main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px 38px;
+            max-width: 1700px;
+            margin: 0 auto;
+        }
+
+        .company-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--company-border);
+            margin-bottom: 35px;
+        }
+
+        .company-header .logo {
+            font-size: 21px;
+            text-decoration: none;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .company-header .logo span {
+            color: var(--company-gold);
+        }
+
+        .company-header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .company-account-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--company-muted);
+            font-size: 12px;
+        }
+
+        .company-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--company-orange);
+            display: inline-block;
+        }
+
+        .company-logout {
+            color: var(--company-gold-light);
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .company-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .company-eyebrow {
+            color: var(--company-gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin: 0 0 12px;
+        }
+
+        .company-topline h1 {
+            font-size: clamp(29px,4vw,39px);
+            margin: 0;
+            letter-spacing: -.8px;
+        }
+
+        .company-subtitle {
+            color: var(--company-muted);
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .company-account-card {
+            background: var(--company-panel);
+            border: 1px solid var(--company-border);
+            border-radius: 12px;
+            padding: 14px 18px;
+        }
+
+        .company-account-card span {
+            display: block;
+            color: var(--company-muted);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .company-account-card strong {
+            font-size: 12px;
+        }
+
+        /* WELCOME */
+
+        .company-welcome {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            background: linear-gradient(110deg,#172b43,#101d30);
+            border: 1px solid rgba(214,173,96,.2);
+            border-radius: 16px;
+        }
+
+        .company-welcome h2 {
+            font-size: 24px;
+            margin: 0 0 12px;
+        }
+
+        .company-welcome p:not(.company-eyebrow) {
+            color: #aab6c8;
+            font-size: 12px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 0 20px;
+        }
+
+        .company-welcome-icon {
+            font-size: 65px;
+            font-weight: 900;
+            color: rgba(214,173,96,.25);
+            padding: 0 25px;
+        }
+
+        /* BUTTONS */
+
+        .company-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 13px 19px;
+            border-radius: 9px;
+            background: linear-gradient(135deg,#e4c47f,#bd9144);
+            color: #101827;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 0;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .company-button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        .company-button-secondary {
+            background: rgba(214,173,96,.1);
+            border: 1px solid rgba(214,173,96,.3);
+            color: var(--company-gold-light);
+        }
+
+        .company-button:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* STATS */
+
+        .company-stats {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .company-stat-card {
+            padding: 22px;
+            background: linear-gradient(145deg,#14243a,#0f1b2c);
+            border: 1px solid var(--company-border);
+            border-radius: 15px;
+        }
+
+        .company-stat-icon {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            background: rgba(214,173,96,.12);
+            border-radius: 10px;
+            color: var(--company-gold);
+            font-size: 16px;
+        }
+
+        .company-stat-card > span {
+            display: block;
+            color: var(--company-muted);
+            font-size: 11px;
+            margin-top: 18px;
+        }
+
+        .company-stat-card strong {
+            display: block;
+            font-size: 30px;
+            margin-top: 7px;
+        }
+
+        .company-stat-card small {
+            display: block;
+            color: #74849b;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        /* PANELS */
+
+        .company-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .company-panel {
+            background: var(--company-panel);
+            border: 1px solid var(--company-border);
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 22px;
+            min-width: 0;
+        }
+
+        .company-panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .company-panel-heading h2 {
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .company-panel-heading .company-eyebrow {
+            margin-bottom: 8px;
+        }
+
+        .company-tag {
+            padding: 7px 10px;
+            border-radius: 7px;
+            background: rgba(214,173,96,.12);
+            color: var(--company-gold-light);
+            font-size: 9px;
+            letter-spacing: .5px;
+        }
+
+        /* ORDER FORM */
+
+        .company-form-intro {
+            color: var(--company-muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin: -8px 0 25px;
+        }
+
+        .company-form-section {
+            padding: 22px 0;
+            border-top: 1px solid var(--company-border);
+        }
+
+        .company-form-section:first-of-type {
+            border-top: 0;
+        }
+
+        .company-form-section h3 {
+            font-size: 14px;
+            margin: 0 0 18px;
+            color: var(--company-gold-light);
+        }
+
+        .company-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 17px;
+        }
+
+        .company-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .company-form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .company-form-group label {
+            color: #c8d1de;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .company-form-group input,
+        .company-form-group select,
+        .company-form-group textarea {
+            width: 100%;
+            min-width: 0;
+            padding: 13px 14px;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 9px;
+            background: #0c1727;
+            color: var(--company-text);
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .company-form-group input:focus,
+        .company-form-group select:focus,
+        .company-form-group textarea:focus {
+            border-color: var(--company-gold);
+        }
+
+        .company-form-group input::placeholder,
+        .company-form-group textarea::placeholder {
+            color: #718198;
+        }
+
+        .company-form-group select option {
+            background: #0c1727;
+            color: white;
+        }
+
+        .company-form-group textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .company-radio-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 10px 0;
+        }
+
+        .company-radio-row label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #c8d1de;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        .company-radio-row input {
+            accent-color: var(--company-gold);
+        }
+
+        .company-upload-box {
+            padding: 17px;
+            border: 1px dashed rgba(214,173,96,.35);
+            border-radius: 10px;
+            background: rgba(214,173,96,.04);
+        }
+
+        .company-upload-box input {
+            padding: 10px 0;
+            border: 0;
+            background: transparent;
+        }
+
+        .company-upload-box small {
+            display: block;
+            color: var(--company-muted);
+            font-size: 10px;
+            line-height: 1.6;
+            margin-top: 7px;
+        }
+
+        .company-consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--company-muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin: 20px 0;
+        }
+
+        .company-consent input {
+            margin-top: 3px;
+            accent-color: var(--company-gold);
+        }
+
+        .company-form-note {
+            padding: 13px 15px;
+            background: rgba(230,169,87,.08);
+            border: 1px solid rgba(230,169,87,.2);
+            border-radius: 9px;
+            color: #d5bd94;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* EMPTY STATE */
+
+        .company-empty-state {
+            text-align: center;
+            padding: 30px 15px;
+            border: 1px dashed rgba(255,255,255,.12);
+            border-radius: 12px;
+        }
+
+        .company-empty-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(214,173,96,.1);
+            color: var(--company-gold);
+            margin: 0 auto 15px;
+            font-weight: 700;
+        }
+
+        .company-empty-state h3 {
+            font-size: 14px;
+            margin: 0 0 8px;
+        }
+
+        .company-empty-state p {
+            color: var(--company-muted);
+            font-size: 11px;
+            line-height: 1.7;
+            max-width: 340px;
+            margin: 0 auto 18px;
+        }
+
+        /* ORDER TABLE */
+
+        .company-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .company-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .company-table th {
+            text-align: left;
+            color: #8291a7;
+            font-size: 10px;
+            letter-spacing: .8px;
+            font-weight: 600;
+            padding: 13px 12px;
+            border-bottom: 1px solid var(--company-border);
+        }
+
+        .company-table td {
+            padding: 16px 12px;
+            border-bottom: 1px solid var(--company-border);
+            font-size: 11px;
+            color: #c4cedc;
+        }
+
+        .company-table tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .company-table-empty {
+            text-align: center;
+            padding: 30px !important;
+            color: var(--company-muted) !important;
+        }
+
+        /* INFO BOX */
+
+        .company-info-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 17px;
+            background: rgba(214,173,96,.07);
+            border: 1px solid rgba(214,173,96,.18);
+            border-radius: 11px;
+        }
+
+        .company-info-icon {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: rgba(214,173,96,.13);
+            color: var(--company-gold);
+            flex-shrink: 0;
+        }
+
+        .company-info-box strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .company-info-box p {
+            color: var(--company-muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ZUGEWIESENER FAHRER – PROFIL UND VERTRAUENSWERTE */
+
+        .company-driver-card {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(280px, 1fr);
+            gap: 22px;
+            padding: 22px;
+            border: 1px solid rgba(214,173,96,.22);
+            border-radius: 13px;
+            background: linear-gradient(135deg,rgba(214,173,96,.07),rgba(17,30,48,.8));
+        }
+
+        .company-driver-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            min-width: 0;
+        }
+
+        .company-driver-avatar {
+            width: 58px;
+            height: 58px;
+            flex: 0 0 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: linear-gradient(135deg,#d6ad60,#87652c);
+            color: #101827;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .company-driver-name {
+            margin: 0 0 7px;
+            color: var(--company-text);
+            font-size: 18px;
+        }
+
+        .company-driver-meta {
+            margin: 0 0 12px;
+            color: var(--company-muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .company-driver-level {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 10px;
+            border: 1px solid rgba(214,173,96,.3);
+            border-radius: 7px;
+            background: rgba(214,173,96,.12);
+            color: var(--company-gold-light);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .7px;
+        }
+
+        .company-driver-level-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #e4c47f;
+        }
+
+        .company-driver-stats {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 10px;
+        }
+
+        .company-driver-stat {
+            padding: 14px;
+            border: 1px solid var(--company-border);
+            border-radius: 10px;
+            background: rgba(8,15,28,.55);
+        }
+
+        .company-driver-stat strong {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--company-text);
+            font-size: 21px;
+        }
+
+        .company-driver-stat span {
+            display: block;
+            color: var(--company-muted);
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .company-driver-assignment {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            background: rgba(69,197,138,.07);
+            border: 1px solid rgba(69,197,138,.2);
+            color: #b8d9c9;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .company-driver-assignment strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #75d6a8;
+        }
+
+        .company-driver-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 17px;
+        }
+
+        .company-driver-note {
+            margin: 14px 0 0;
+            color: #8291a7;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        .company-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 25px 0 5px;
+            border-top: 1px solid var(--company-border);
+            color: #75849a;
+            font-size: 10px;
+        }
+
+        .company-footer a {
+            color: var(--company-gold);
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .company-stats {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .company-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .company-layout {
+                display: block;
+            }
+
+            .company-sidebar {
+                width: 100%;
+                min-width: 0;
+                padding: 15px;
+            }
+
+            .company-brand {
+                padding-bottom: 15px;
+            }
+
+            .company-profile {
+                padding: 15px 8px;
+            }
+
+            .company-navigation {
+                display: grid;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .company-nav-label {
+                grid-column: 1 / -1;
+                margin-top: 16px;
+            }
+
+            .company-sidebar-bottom {
+                display: none;
+            }
+
+            .company-main {
+                padding: 25px 16px;
+            }
+
+            .company-header {
+                margin-bottom: 25px;
+            }
+
+            .company-topline {
+                display: block;
+            }
+
+            .company-account-card {
+                display: inline-block;
+                margin-top: 15px;
+            }
+
+            .company-welcome {
+                padding: 22px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .company-welcome-icon {
+                display: none;
+            }
+
+            .company-driver-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .company-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .company-stat-card {
+                padding: 15px;
+            }
+
+            .company-stat-card strong {
+                font-size: 24px;
+            }
+
+            .company-navigation {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .company-panel {
+                padding: 17px;
+            }
+
+            .company-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .company-form-group.full {
+                grid-column: auto;
+            }
+
+            .company-header-right {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body class="company-body">
+
+    <div class="company-layout">
+
+        <!-- SEITENLEISTE -->
+
+        <aside class="company-sidebar">
+
+            <a href="index.html" class="company-brand">
+                <img src="1 (2).png" alt="MOBILORA Logo">
+
+                <div>
+                    <strong>MOBIL<span>ORA</span></strong>
+                    <small>UNTERNEHMENSPORTAL</small>
+                </div>
+            </a>
+
+            <div class="company-profile">
+                <div class="company-avatar">U</div>
+
+                <div>
+                    <strong>Mein Unternehmen</strong>
+                    <span>Geschäftskundenkonto</span>
+                </div>
+            </div>
+
+            <nav class="company-navigation">
+
+                <p class="company-nav-label">HAUPTMENÜ</p>
+
+                <a href="#dashboard" class="company-nav-link active">
+                    <span>01</span>
+                    Übersicht
+                </a>
+
+                <a href="#neuer-auftrag" class="company-nav-link">
+                    <span>02</span>
+                    Auftrag erstellen
+                </a>
+
+                <a href="#meine-auftraege" class="company-nav-link">
+                    <span>03</span>
+                    Meine Aufträge
+                </a>
+
+                <p class="company-nav-label">KONTO</p>
+
+                <a href="#fahrerstatus" class="company-nav-link">
+                    <span>04</span>
+                    Fahrerstatus
+                </a>
+
+                <a href="#profil" class="company-nav-link">
+                    <span>05</span>
+                    Unternehmensprofil
+                </a>
+
+            </nav>
+
+            <div class="company-sidebar-bottom">
+                <strong>MOBILORA PREMIUM</strong>
+
+                <p>
+                    Fahrzeuge bewegen. Einfach digital.
+                    Dein Zugang zur digitalen Fahrzeugüberführung.
+                </p>
+            </div>
+
+        </aside>
+
+
+        <!-- HAUPTBEREICH -->
+
+        <main class="company-main" id="dashboard">
+
+            <header class="company-header">
+
+                <a href="index.html" class="logo">
+                    MOBIL<span>ORA</span>
+                </a>
+
+                <div class="company-header-right">
+
+                    <span class="company-account-status">
+                        <span class="company-status-dot"></span>
+                        Konto wartet auf Freigabe
+                    </span>
+
+                    <a href="index.html" class="company-logout">
+                        Abmelden →
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- WILLKOMMEN -->
+
+            <section class="company-topline">
+
+                <div>
+                    <p class="company-eyebrow">UNTERNEHMENSPORTAL</p>
+
+                    <h1>Meine Übersicht</h1>
+
+                    <p class="company-subtitle">
+                        Verwalte deine Fahrzeugüberführungen zentral
+                        über dein MOBILORA-Unternehmenskonto.
+                    </p>
+                </div>
+
+                <div class="company-account-card">
+                    <span>KONTOSTATUS</span>
+
+                    <strong>
+                        <span class="company-status-dot"></span>
+                        Freigabe ausstehend
+                    </strong>
+                </div>
+
+            </section>
+
+
+            <!-- WILLKOMMEN PANEL -->
+
+            <section class="company-welcome">
+
+                <div>
+                    <p class="company-eyebrow">WILLKOMMEN BEI MOBILORA</p>
+
+                    <h2>Deine Fahrzeugüberführungen. Einfach digital.</h2>
+
+                    <p>
+                        Erstelle neue Überführungsaufträge und behalte
+                        den Überblick über deren Bearbeitung.
+                        MOBILORA übernimmt die Koordination und
+                        die Zuweisung geeigneter Fahrer.
+                    </p>
+
+                    <a href="#neuer-auftrag" class="company-button">
+                        + Neuen Auftrag erstellen
+                    </a>
+                </div>
+
+                <div class="company-welcome-icon">M</div>
+
+            </section>
+
+
+            <!-- KENNZAHLEN -->
+
+            <section class="company-stats">
+
+                <article class="company-stat-card">
+                    <div class="company-stat-icon">↗</div>
+                    <span>Aufträge insgesamt</span>
+                    <strong>–</strong>
+                    <small>Alle deine Aufträge</small>
+                </article>
+
+                <article class="company-stat-card">
+                    <div class="company-stat-icon">◷</div>
+                    <span>In Bearbeitung</span>
+                    <strong>–</strong>
+                    <small>Aktuell laufende Aufträge</small>
+                </article>
+
+                <article class="company-stat-card">
+                    <div class="company-stat-icon">✓</div>
+                    <span>Abgeschlossen</span>
+                    <strong>–</strong>
+                    <small>Erfolgreich überführte Fahrzeuge</small>
+                </article>
+
+                <article class="company-stat-card">
+                    <div class="company-stat-icon">!</div>
+                    <span>Offene Rückmeldungen</span>
+                    <strong>–</strong>
+                    <small>Warten auf Bearbeitung</small>
+                </article>
+
+            </section>
+
+
+            <!-- AUFTRAG ERSTELLEN -->
+
+            <section class="company-panel" id="neuer-auftrag">
+
+                <div class="company-panel-heading">
+
+                    <div>
+                        <p class="company-eyebrow">
+                            NEUE FAHRZEUGÜBERFÜHRUNG
+                        </p>
+
+                        <h2>Neuen Auftrag erstellen</h2>
+                    </div>
+
+                    <span class="company-tag">AUFTRAGSERTEILUNG</span>
+
+                </div>
+
+                <p class="company-form-intro">
+                    Fülle die Angaben zum Fahrzeug und zur Überführung aus.
+                    Je genauer deine Angaben sind, desto besser kann MOBILORA
+                    deinen Auftrag prüfen und einen passenden Fahrer auswählen.
+                </p>
+
+                <div class="company-form-note">
+                    Hinweis: Die Auftragserstellung wird erst nach der
+                    Freigabe deines Unternehmenskontos aktiviert.
+                </div>
+
+                <form id="companyOrderForm">
+
+                    <!-- FAHRZEUGDATEN -->
+
+                    <div class="company-form-section">
+
+                        <h3>01 – Fahrzeugdaten</h3>
+
+                        <div class="company-form-grid">
+
+                            <div class="company-form-group">
+                                <label for="vehicleBrand">Fahrzeugmarke *</label>
+                                <input
+                                    type="text"
+                                    id="vehicleBrand"
+                                    name="vehicle_brand"
+                                    placeholder="z. B. BMW"
+                                    required
+                                >
+                            </div>
+
+                            <div class="company-form-group">
+                                <label for="vehicleModel">Modell *</label>
+                                <input
+                                    type="text"
+                                    id="vehicleModel"
+                                    name="vehicle_model"
+                                    placeholder="z. B. 320d"
+                                    required
+                                >
+                            </div>
+
+                            <div class="company-form-group">
+                                <label for="vehiclePlate">Kennzeichen</label>
+                                <input
+                                    type="text"
+                                    id="vehiclePlate"
+                                    name="vehicle_plate"
+                                    placeholder="z. B. B-MO 1234"
+                                >
+                            </div>
+
+                            <div class="company-form-group">
+                                <label for="vehicleType">Fahrzeugtyp *</label>
+                                <select id="vehicleType" name="vehicle_type" required>
+                                    <option value="">Bitte auswählen</option>
+                                    <option value="pkw">PKW</option>
+                                    <option value="suv">SUV</option>
+                                    <option value="transporter">Transporter</option>
+                                    <option value="van">Van</option>
+                                    <option value="sonstiges">Sonstiges</option>
+                                </select>
+                            </div>
+
+                            <div class="company-form-group full">
+                                <label>Ist das Fahrzeug fahrbereit? *</label>
+
+                                <div class="company-radio-row">
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="drivable"
+                                            value="ja"
+                                            required
+                                        >
+                                        Ja
+                                    </label>
+
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="drivable"
+                                            value="nein"
+                                        >
+                                        Nein
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ABHOLUNG -->
+
+                    <div class="company-form-section">
+
+                        <h3>02 – Abholort</h3>
+
+                        <div class="company-form-grid">
+
+                            <div class="company-form-group full">
+                                <label for="pickupStreet">
+                                    Straße und Hausnummer *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="pickupStreet"
+                                    name="pickup_street"
+                                    placeholder="Straße und Hausnummer"
+                                    required
+                                >
+                            </div>
+
+                            <div class="company-form-group">
+                                <label for="pickupZip">Postleitzahl *</label>
+
+                                <input
+                                    type="text"
+                                    id="pickupZip"
+                                    name="pickup_zip"
+                                    placeholder="PLZ"
+                                    required
+                                >
+                            </div>
+
+                            <div class="company-form-group">
+                                <label for="pickupCity">Ort *</label>
+
+                                <input
+                                    type="text"
+                                    id="pickupCity"
+                                    name="pickup_city"
+                                    placeholder="Stadt"
+                                    required
+                                >
+                            </div>
+
+                            <div class="company-form-group">
+                                <label for="pickupContact">
+                                    Ansprechpartner
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="pickupContact"
+                                    name="pickup_contact"
+                                    placeholder="Name des Ansprechpartners"
+                                >
+                            </div>
+
+                            <div class="company-form-group">
+                                <label for="pickupPhone">
+                                    Telefonnummer
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="pickupPhone"
+                                    name="pickup_phone"
+                                    placeholder="Telefonnummer"
+                                >
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ZIELORT -->
+
+                    <div class="company-form-section">
+
+                        <h3>03 – Zielort</h3>
+
+                        <div class="company-form-grid">
+
+                            <div class="company-form-group full">
+                                <label for="destinationStreet">
+                                    Straße und Hausnummer *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="destinationStreet"
+                                    name="destination_street"
+                                    placeholder="Straße und Hausnummer"
+                                    required
+                                >
+                            </div>
+
+                            <div class="company-form-group">
+                                <label for="destinationZip">
+                                    Postleitzahl *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="destinationZip"
+                                    name="destination_zip"
+                                    placeholder="PLZ"
+                                    required
+                                >
+                            </div>
+
+                            <div class="company-form-group">
+                                <label for="destinationCity">Ort *</label>
+
+                                <input
+                                    type="text"
+                                    id="destinationCity"
+                                    name="destination_city"
+                                    placeholder="Stadt"
+                                    required
+                                >
+                            </div>
+
+                            <div class="company-form-group">
+                                <label for="destinationContact">
+                                    Ansprechpartner
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="destinationContact"
+                                    name="destination_contact"
+                                    placeholder="Name des Ansprechpartners"
+                                >
+                            </div>
+
+                            <div class="company-form-group">
+                                <label for="destinationPhone">
+                                    Telefonnummer
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="destinationPhone"
+                                    name="destination_phone"
+                                    placeholder="Telefonnummer"
+                                >
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TERMIN -->
+
+                    <div class="company-form-section">
+
+                        <h3>04 – Gewünschter Überführungstermin</h3>
+
+                        <div class="company-form-grid">
+
+                            <div class="company-form-group">
+                                <label for="transferDate">
+                                    Gewünschtes Datum *
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="transferDate"
+                                    name="transfer_date"
+                                    required
+                                >
+                            </div>
+
+                            <div class="company-form-group">
+                                <label for="transferTime">
+                                    Gewünschter Zeitraum
+                                </label>
+
+                                <select id="transferTime" name="transfer_time">
+                                    <option value="">Bitte auswählen</option>
+                                    <option value="vormittags">Vormittags</option>
+                                    <option value="mittags">Mittags</option>
+                                    <option value="nachmittags">Nachmittags</option>
+                                    <option value="flexibel">Flexibel</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DOKUMENTE -->
+
+                    <div class="company-form-section">
+
+                        <h3>05 – Fahrzeugbilder und Dokumente</h3>
+
+                        <div class="company-form-grid">
+
+                            <div class="company-form-group full">
+
+                                <label for="vehiclePhotos">
+                                    Fahrzeugfotos hochladen
+                                </label>
+
+                                <div class="company-upload-box">
+
+                                    <input
+                                        type="file"
+                                        id="vehiclePhotos"
+                                        name="vehicle_photos"
+                                        accept="image/jpeg,image/png,image/webp"
+                                        multiple
+                                    >
+
+                                    <small>
+                                        Du kannst mehrere Fahrzeugbilder auswählen.
+                                        Erlaubt: JPG, PNG und WEBP.
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="company-form-group full">
+
+                                <label for="vehicleDocuments">
+                                    Fahrzeugdokumente hochladen
+                                </label>
+
+                                <div class="company-upload-box">
+
+                                    <input
+                                        type="file"
+                                        id="vehicleDocuments"
+                                        name="vehicle_documents"
+                                        accept=".pdf,.jpg,.jpeg,.png"
+                                        multiple
+                                    >
+
+                                    <small>
+                                        Beispielsweise Fahrzeugschein oder weitere
+                                        für die Überführung notwendige Unterlagen.
+                                        Bitte nur Dokumente hochladen, die für den
+                                        Auftrag erforderlich sind und die du
+                                        berechtigt bist weiterzugeben.
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HINWEISE -->
+
+                    <div class="company-form-section">
+
+                        <h3>06 – Zusätzliche Informationen</h3>
+
+                        <div class="company-form-grid">
+
+                            <div class="company-form-group full">
+
+                                <label for="orderNotes">
+                                    Besondere Hinweise
+                                </label>
+
+                                <textarea
+                                    id="orderNotes"
+                                    name="order_notes"
+                                    placeholder="Gibt es Besonderheiten bei der Abholung oder Überführung?"
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BESTÄTIGUNG -->
+
+                    <label class="company-consent">
+
+                        <input
+                            type="checkbox"
+                            id="orderConsent"
+                            required
+                        >
+
+                        <span>
+                            Ich bestätige, dass meine Angaben vollständig und
+                            korrekt sind und dass ich berechtigt bin, den Auftrag
+                            sowie die hochgeladenen Unterlagen zu übermitteln.
+                        </span>
+
+                    </label>
+
+
+                    <div class="company-form-note">
+                        Die Datenübermittlung und der Dokumentenupload werden
+                        erst nach der technischen Anbindung an Supabase aktiviert.
+                        Diese Vorschau speichert noch keine Aufträge.
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="company-button"
+                        disabled
+                    >
+                        Auftrag verbindlich übermitteln – folgt nach Anbindung
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- MEINE AUFTRÄGE -->
+
+            <section class="company-panel" id="meine-auftraege">
+
+                <div class="company-panel-heading">
+
+                    <div>
+                        <p class="company-eyebrow">AUFTRAGSÜBERSICHT</p>
+                        <h2>Meine Aufträge</h2>
+                    </div>
+
+                    <span class="company-tag">ÜBERSICHT</span>
+
+                </div>
+
+                <div class="company-table-wrap">
+
+                    <table class="company-table">
+
+                        <thead>
+                            <tr>
+                                <th>AUFTRAG</th>
+                                <th>ABHOLORT</th>
+                                <th>ZIELORT</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td colspan="4" class="company-table-empty">
+                                    Du hast aktuell noch keine Aufträge.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FAHRERSTATUS -->
+
+            <section class="company-panel" id="fahrerstatus">
+
+                <div class="company-panel-heading">
+
+                    <div>
+                        <p class="company-eyebrow">FAHRERZUWEISUNG</p>
+                        <h2>Fahrerstatus</h2>
+                    </div>
+
+                    <span class="company-tag">MOBILORA</span>
+
+                </div>
+
+                <div class="company-driver-card">
+
+                    <div>
+                        <div class="company-driver-main">
+                            <div class="company-driver-avatar">M</div>
+
+                            <div>
+                                <h3 class="company-driver-name">Max Mustermann</h3>
+                                <p class="company-driver-meta">
+                                    Zugewiesener MOBILORA-Fahrer<br>
+                                    Fahrerprofil · Beispielansicht
+                                </p>
+                                <span class="company-driver-level">
+                                    <span class="company-driver-level-dot"></span>
+                                    GOLD – VERTRAUENSWÜRDIG
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="company-driver-assignment">
+                            <strong>✓ Fahrer für deinen Auftrag zugewiesen</strong>
+                            Max wurde diesem Auftrag zugeteilt. Den aktuellen
+                            Bearbeitungsstatus kannst du in deiner Auftragsübersicht verfolgen.
+                        </div>
+
+                        <div class="company-driver-actions">
+                            <a href="#meine-auftraege" class="company-button company-button-secondary">
+                                Auftrag ansehen
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="company-driver-stats">
+                        <div class="company-driver-stat">
+                            <strong>28.450 km</strong>
+                            <span>Bestätigte Überführungskilometer</span>
+                        </div>
+                        <div class="company-driver-stat">
+                            <strong>124</strong>
+                            <span>Abgeschlossene Aufträge</span>
+                        </div>
+                        <div class="company-driver-stat">
+                            <strong>4,9/5</strong>
+                            <span>Durchschnittliche Bewertung</span>
+                        </div>
+                        <div class="company-driver-stat">
+                            <strong>98 %</strong>
+                            <span>Pünktlichkeitsquote</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="company-driver-note">
+                    Hinweis: Max Mustermann und alle Kennzahlen sind derzeit Beispieldaten.
+                    Im späteren Backend werden hier ausschließlich echte, bestätigte
+                    Fahrer- und Auftragsdaten angezeigt. Die Fahrerzuweisung und
+                    Leistungswerte werden nicht durch frei eingegebene Angaben erzeugt.
+                </p>
+
+            </section>
+
+
+            <!-- ABLAUF -->
+
+            <section class="company-panel">
+
+                <div class="company-panel-heading">
+
+                    <div>
+                        <p class="company-eyebrow">SO FUNKTIONIERT MOBILORA</p>
+                        <h2>Der Ablauf deiner Überführung</h2>
+                    </div>
+
+                </div>
+
+                <div class="company-info-box">
+
+                    <div class="company-info-icon">i</div>
+
+                    <div>
+
+                        <strong>
+                            Du erstellst den Auftrag – MOBILORA koordiniert.
+                        </strong>
+
+                        <p>
+                            Nach deiner Auftragserteilung prüft MOBILORA
+                            die Angaben und wählt einen geeigneten Fahrer aus.
+                            Du kannst den Bearbeitungsstatus anschließend
+                            in deinem Unternehmensportal verfolgen.
+                            Die Fahrerauswahl erfolgt ausschließlich durch MOBILORA.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- UNTERNEHMENSPROFIL -->
+
+            <section class="company-panel" id="profil">
+
+                <div class="company-panel-heading">
+
+                    <div>
+                        <p class="company-eyebrow">KONTOEINSTELLUNGEN</p>
+                        <h2>Unternehmensprofil</h2>
+                    </div>
+
+                    <span class="company-tag">GESCHÄFTSKUNDENKONTO</span>
+
+                </div>
+
+                <div class="company-empty-state">
+
+                    <div class="company-empty-icon">U</div>
+
+                    <h3>Deine Unternehmensdaten</h3>
+
+                    <p>
+                        Deine Firmendaten und Kontaktdaten werden hier
+                        nach der Anbindung an dein MOBILORA-Konto angezeigt.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="company-footer">
+
+                <span>© 2026 MOBILORA</span>
+
+                <span>
+                    Die digitale Plattform für Fahrzeugüberführungen
+                </span>
+
+                <a href="index.html">
+                    Zur öffentlichen Website
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
