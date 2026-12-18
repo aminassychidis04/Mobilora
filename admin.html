@@ -573,6 +573,153 @@
             text-decoration: none;
         }
 
+
+        /* FAHRERVERWALTUNG UND LEVELSYSTEM */
+
+        .admin-driver-summary {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .admin-driver-summary-card {
+            padding: 17px;
+            border: 1px solid var(--admin-border);
+            border-radius: 11px;
+            background: rgba(8,15,28,.45);
+        }
+
+        .admin-driver-summary-card span {
+            display: block;
+            color: var(--admin-muted);
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .admin-driver-summary-card strong {
+            display: block;
+            color: var(--admin-text);
+            font-size: 23px;
+            margin-top: 7px;
+        }
+
+        .admin-level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 9px;
+            border-radius: 6px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        .admin-level-bronze {
+            color: #e0b18a;
+            background: rgba(176,111,62,.14);
+            border: 1px solid rgba(176,111,62,.25);
+        }
+
+        .admin-level-silver {
+            color: #d6deea;
+            background: rgba(180,195,215,.12);
+            border: 1px solid rgba(180,195,215,.25);
+        }
+
+        .admin-level-gold {
+            color: var(--admin-gold-light);
+            background: rgba(214,173,96,.12);
+            border: 1px solid rgba(214,173,96,.28);
+        }
+
+        .admin-level-platinum {
+            color: #c9e8f4;
+            background: rgba(126,190,215,.12);
+            border: 1px solid rgba(126,190,215,.28);
+        }
+
+        .admin-level-control {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 190px;
+        }
+
+        .admin-level-control select {
+            min-width: 112px;
+            padding: 8px 9px;
+            border: 1px solid var(--admin-border);
+            border-radius: 7px;
+            background: #0c1727;
+            color: var(--admin-text);
+            font-size: 10px;
+        }
+
+        .admin-small-button {
+            padding: 8px 10px;
+            border: 1px solid rgba(214,173,96,.3);
+            border-radius: 7px;
+            background: rgba(214,173,96,.1);
+            color: var(--admin-gold-light);
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .admin-small-button:hover {
+            background: rgba(214,173,96,.18);
+        }
+
+        .admin-driver-name {
+            display: block;
+            color: var(--admin-text);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .admin-driver-sub {
+            display: block;
+            color: var(--admin-muted);
+            font-size: 9px;
+        }
+
+        .admin-admin-note {
+            padding: 13px 15px;
+            margin-top: 16px;
+            border: 1px solid rgba(230,169,87,.2);
+            border-radius: 9px;
+            background: rgba(230,169,87,.07);
+            color: #d5bd94;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        .admin-action-message {
+            display: none;
+            margin-top: 12px;
+            color: var(--admin-green);
+            font-size: 11px;
+        }
+
+        @media (max-width: 760px) {
+            .admin-driver-summary {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .admin-driver-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-level-control {
+                min-width: 0;
+                flex-wrap: wrap;
+            }
+        }
+
         /* RESPONSIVE */
 
         @media (max-width: 1100px) {
@@ -718,25 +865,30 @@
                     Fahrer
                 </a>
 
-                <a href="#unternehmen" class="admin-nav-link">
+                <a href="#fahrerverwaltung" class="admin-nav-link">
                     <span>04</span>
+                    Fahrerlevel
+                </a>
+
+                <a href="#unternehmen" class="admin-nav-link">
+                    <span>05</span>
                     Unternehmen
                 </a>
 
                 <a href="#angebote" class="admin-nav-link">
-                    <span>05</span>
+                    <span>06</span>
                     Fahrerangebote
                 </a>
 
                 <p class="admin-nav-label">VERWALTUNG</p>
 
                 <a href="#verifizierung" class="admin-nav-link">
-                    <span>06</span>
+                    <span>07</span>
                     Verifizierung
                 </a>
 
                 <a href="#aktivitaeten" class="admin-nav-link">
-                    <span>07</span>
+                    <span>08</span>
                     Aktivitäten
                 </a>
 
@@ -984,6 +1136,101 @@
             </section>
 
 
+            <!-- FAHRERVERWALTUNG UND LEVELSYSTEM -->
+
+            <section class="admin-panel" id="fahrerverwaltung">
+
+                <div class="admin-panel-heading">
+
+                    <div>
+                        <p class="admin-eyebrow">FAHRERLEISTUNG UND VERTRAUEN</p>
+                        <h2>Fahrerlevel und Kilometerkontrolle</h2>
+                    </div>
+
+                    <span class="admin-tag">ADMIN-VERWALTUNG</span>
+
+                </div>
+
+                <div class="admin-driver-summary">
+
+                    <div class="admin-driver-summary-card">
+                        <span>Bestätigte Gesamtkilometer</span>
+                        <strong>28.450 km</strong>
+                    </div>
+
+                    <div class="admin-driver-summary-card">
+                        <span>Abgeschlossene Überführungen</span>
+                        <strong>124</strong>
+                    </div>
+
+                    <div class="admin-driver-summary-card">
+                        <span>Fahrer mit Profil-Level</span>
+                        <strong>1</strong>
+                    </div>
+
+                </div>
+
+                <div class="admin-table-wrap">
+
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>FAHRER</th>
+                                <th>LEVEL</th>
+                                <th>KILOMETER</th>
+                                <th>AUFTRÄGE</th>
+                                <th>BEWERTUNG</th>
+                                <th>LEVEL ANPASSEN</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span class="admin-driver-name">Max Mustermann</span>
+                                    <span class="admin-driver-sub">Beispielprofil · Fahrer-ID: DEMO-001</span>
+                                </td>
+                                <td>
+                                    <span class="admin-level-badge admin-level-gold" id="maxLevelBadge">GOLD</span>
+                                </td>
+                                <td>28.450 km</td>
+                                <td>124</td>
+                                <td>4,9 / 5</td>
+                                <td>
+                                    <div class="admin-level-control">
+                                        <select id="maxLevelSelect" aria-label="Fahrerlevel für Max auswählen">
+                                            <option value="bronze">Bronze</option>
+                                            <option value="silber">Silber</option>
+                                            <option value="gold" selected>Gold</option>
+                                            <option value="platin">Platin</option>
+                                        </select>
+                                        <button type="button" class="admin-small-button" onclick="changeMaxLevel()">
+                                            Speichern
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <p class="admin-action-message" id="levelChangeMessage" role="status">
+                    Das Level wurde in dieser Vorschau geändert.
+                </p>
+
+                <div class="admin-admin-note">
+                    <strong>Wichtig:</strong> Die Levelberechnung soll später automatisch anhand
+                    bestätigter Aufträge, Zuverlässigkeit, Bewertungen und gültiger Dokumente
+                    erfolgen. Du kannst als Admin begründet manuell eingreifen. Kilometer dürfen
+                    nur aus erfolgreich abgeschlossenen und bestätigten Überführungen übernommen
+                    werden. Änderungen werden im echten System mit Admin-ID, Zeitpunkt und
+                    Begründung protokolliert. Die hier gezeigten Fahrerdaten sind Beispieldaten.
+                </div>
+
+            </section>
+
+
             <!-- AUFTRAGSANGEBOTE -->
 
             <section class="admin-panel admin-offers-panel" id="angebote">
@@ -1094,5 +1341,43 @@
 
     </div>
 
+
+    <script>
+        function changeMaxLevel() {
+            const select = document.getElementById("maxLevelSelect");
+            const badge = document.getElementById("maxLevelBadge");
+            const message = document.getElementById("levelChangeMessage");
+
+            const levels = {
+                bronze: {
+                    label: "BRONZE",
+                    className: "admin-level-bronze"
+                },
+                silber: {
+                    label: "SILBER",
+                    className: "admin-level-silver"
+                },
+                gold: {
+                    label: "GOLD",
+                    className: "admin-level-gold"
+                },
+                platin: {
+                    label: "PLATIN",
+                    className: "admin-level-platinum"
+                }
+            };
+
+            const selectedLevel = levels[select.value];
+
+            badge.textContent = selectedLevel.label;
+            badge.className = "admin-level-badge " + selectedLevel.className;
+
+            message.style.display = "block";
+            message.textContent =
+                "Vorschau: Das Level von Max wurde auf " +
+                selectedLevel.label +
+                " gesetzt. Diese Änderung wird noch nicht dauerhaft gespeichert.";
+        }
+    </script>
 </body>
 </html>
