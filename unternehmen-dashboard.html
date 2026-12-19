@@ -833,6 +833,118 @@
             line-height: 1.7;
         }
 
+        /* DEUTLICHER FREIGABEHINWEIS */
+
+        .company-approval-banner {
+            display: none;
+            position: relative;
+            margin: 0 0 28px;
+            padding: 25px 27px;
+            border: 2px solid #d6ad60;
+            border-radius: 15px;
+            background: linear-gradient(120deg,rgba(214,173,96,.20),rgba(17,30,48,.98));
+            box-shadow: 0 10px 35px rgba(0,0,0,.25), 0 0 25px rgba(214,173,96,.10);
+        }
+
+        .company-approval-banner h2 {
+            color: #f0d69b;
+            font-size: clamp(19px,2.5vw,25px);
+            margin: 0 0 10px;
+            line-height: 1.35;
+        }
+
+        .company-approval-banner p {
+            color: #e4e8ef;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+            max-width: 850px;
+        }
+
+        .company-approval-banner .approval-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding: 7px 11px;
+            border-radius: 7px;
+            background: rgba(230,169,87,.17);
+            color: #f0d69b;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .company-approval-banner .approval-label::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e6a957;
+            box-shadow: 0 0 10px rgba(230,169,87,.7);
+        }
+
+        .company-approval-banner .approval-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 17px;
+        }
+
+        .company-approval-banner .approval-steps span {
+            padding: 8px 11px;
+            border-radius: 7px;
+            border: 1px solid rgba(240,214,155,.2);
+            background: rgba(5,10,20,.25);
+            color: #e8d8b6;
+            font-size: 10px;
+        }
+
+        .company-approval-banner .approval-steps span:first-child {
+            border-color: rgba(230,169,87,.5);
+            background: rgba(230,169,87,.12);
+        }
+
+        /* WARTENDE KONTEN: INHALTE SICHTBAR, FUNKTIONEN VISUELL GESPERRT */
+
+        .company-layout.company-locked .company-approval-banner {
+            display: block;
+        }
+
+        .company-layout.company-locked .company-lockable {
+            position: relative;
+            filter: blur(5px);
+            opacity: .48;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .company-layout.company-locked .company-lockable::after {
+            content: "FREIGABE DURCH MOBILORA ERFORDERLICH";
+            position: absolute;
+            z-index: 5;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%);
+            width: max-content;
+            max-width: 90%;
+            padding: 13px 18px;
+            border: 1px solid rgba(214,173,96,.65);
+            border-radius: 9px;
+            background: rgba(8,15,28,.96);
+            color: #f0d69b;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .7px;
+            text-align: center;
+            filter: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,.4);
+        }
+
+        .company-layout.company-approved .company-approval-banner {
+            display: none;
+        }
+
         /* FOOTER */
 
         .company-footer {
@@ -926,6 +1038,10 @@
             .company-driver-card {
                 grid-template-columns: 1fr;
             }
+
+            .company-approval-banner {
+                padding: 20px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -967,7 +1083,7 @@
 
 <body class="company-body">
 
-    <div class="company-layout">
+    <div class="company-layout" id="companyLayout">
 
         <!-- SEITENLEISTE -->
 
@@ -1048,18 +1164,46 @@
 
                 <div class="company-header-right">
 
-                    <span class="company-account-status">
+                    <span class="company-account-status" id="companyHeaderStatus">
                         <span class="company-status-dot"></span>
-                        Konto wartet auf Freigabe
+                        Freigabestatus wird geladen …
                     </span>
 
-                    <a href="index.html" class="company-logout">
+                    <a href="#" class="company-logout" id="companyLogout">
                         Abmelden →
                     </a>
 
                 </div>
 
             </header>
+
+
+            <!-- DEUTLICHER FREIGABEHINWEIS -->
+
+            <section class="company-approval-banner" id="companyApprovalBanner" aria-live="polite">
+
+                <div class="approval-label">
+                    KONTO NICHT FREIGEGEBEN
+                </div>
+
+                <h2>Ihr Unternehmenszugang wartet auf die MOBILORA-Freigabe.</h2>
+
+                <p>
+                    Ihre Registrierung ist bei uns eingegangen. Ihr Unternehmenskonto
+                    wird derzeit von MOBILORA geprüft. Bis diese Prüfung abgeschlossen
+                    und Ihr Konto freigegeben wurde, können Sie Ihr Dashboard ansehen,
+                    aber keine Aufträge erstellen oder geschützte Plattformfunktionen nutzen.
+                    Sie müssen nichts erneut registrieren. Bitte melden Sie sich später
+                    wieder an, um den Freigabestatus zu prüfen.
+                </p>
+
+                <div class="approval-steps">
+                    <span>1. Registrierung eingegangen</span>
+                    <span>2. Prüfung durch MOBILORA ausstehend</span>
+                    <span>3. Freischaltung nach erfolgreicher Prüfung</span>
+                </div>
+
+            </section>
 
 
             <!-- WILLKOMMEN -->
@@ -1080,9 +1224,8 @@
                 <div class="company-account-card">
                     <span>KONTOSTATUS</span>
 
-                    <strong>
-                        <span class="company-status-dot"></span>
-                        Freigabe ausstehend
+                    <strong id="companyAccountStatus">
+                        Freigabestatus wird geladen …
                     </strong>
                 </div>
 
@@ -1091,7 +1234,7 @@
 
             <!-- WILLKOMMEN PANEL -->
 
-            <section class="company-welcome">
+            <section class="company-welcome company-lockable">
 
                 <div>
                     <p class="company-eyebrow">WILLKOMMEN BEI MOBILORA</p>
@@ -1117,7 +1260,7 @@
 
             <!-- KENNZAHLEN -->
 
-            <section class="company-stats">
+            <section class="company-stats company-lockable">
 
                 <article class="company-stat-card">
                     <div class="company-stat-icon">↗</div>
@@ -1152,7 +1295,7 @@
 
             <!-- AUFTRAG ERSTELLEN -->
 
-            <section class="company-panel" id="neuer-auftrag">
+            <section class="company-panel company-lockable" id="neuer-auftrag">
 
                 <div class="company-panel-heading">
 
@@ -1594,7 +1737,7 @@
 
             <!-- MEINE AUFTRÄGE -->
 
-            <section class="company-panel" id="meine-auftraege">
+            <section class="company-panel company-lockable" id="meine-auftraege">
 
                 <div class="company-panel-heading">
 
@@ -1637,7 +1780,7 @@
 
             <!-- FAHRERSTATUS -->
 
-            <section class="company-panel" id="fahrerstatus">
+            <section class="company-panel company-lockable" id="fahrerstatus">
 
                 <div class="company-panel-heading">
 
@@ -1715,7 +1858,7 @@
 
             <!-- ABLAUF -->
 
-            <section class="company-panel">
+            <section class="company-panel company-lockable">
 
                 <div class="company-panel-heading">
 
@@ -1753,7 +1896,7 @@
 
             <!-- UNTERNEHMENSPROFIL -->
 
-            <section class="company-panel" id="profil">
+            <section class="company-panel company-lockable" id="profil">
 
                 <div class="company-panel-heading">
 
@@ -1801,6 +1944,135 @@
         </main>
 
     </div>
+
+
+    <!-- SUPABASE UND FREIGABEKONTROLLE -->
+
+    <script type="module">
+
+        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+        const SUPABASE_URL = "https://iuyufiflqinqzuvraqqz.supabase.co";
+
+        const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_u93Hr1mx-602tbCFCvKh4A_SWDyRC0I";
+
+        const supabase = createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+        );
+
+        const layout = document.getElementById("companyLayout");
+        const headerStatus = document.getElementById("companyHeaderStatus");
+        const accountStatus = document.getElementById("companyAccountStatus");
+        const logoutLink = document.getElementById("companyLogout");
+
+        async function initializeCompanyDashboard() {
+
+            try {
+
+                const {
+                    data: { session },
+                    error: sessionError
+                } = await supabase.auth.getSession();
+
+                if (sessionError) {
+                    throw sessionError;
+                }
+
+                if (!session) {
+                    window.location.replace("login.html");
+                    return;
+                }
+
+                const { data: profile, error: profileError } = await supabase
+                    .from("profiles")
+                    .select("role, status")
+                    .eq("id", session.user.id)
+                    .single();
+
+                if (profileError) {
+                    console.error("Profil konnte nicht geladen werden:", profileError);
+                    throw profileError;
+                }
+
+                if (!profile || profile.role !== "unternehmen") {
+                    await supabase.auth.signOut();
+                    window.location.replace("login.html");
+                    return;
+                }
+
+                const status = String(profile.status || "").toLowerCase();
+
+                if (status === "wartet" || status === "pending") {
+
+                    layout.classList.add("company-locked");
+                    layout.classList.remove("company-approved");
+
+                    headerStatus.innerHTML =
+                        '<span class="company-status-dot"></span> Freigabe ausstehend';
+
+                    accountStatus.textContent = "WARTET AUF MOBILORA-FREIGABE";
+
+                } else if (status === "freigegeben" || status === "approved") {
+
+                    layout.classList.remove("company-locked");
+                    layout.classList.add("company-approved");
+
+                    headerStatus.innerHTML =
+                        '<span class="company-status-dot" style="background:#45c58a"></span> Konto freigegeben';
+
+                    accountStatus.textContent = "FREIGEGEBEN";
+
+                } else if (status === "abgelehnt" || status === "rejected") {
+
+                    await supabase.auth.signOut();
+
+                    alert(
+                        "Ihr MOBILORA-Unternehmenskonto wurde nicht freigegeben. Bitte kontaktieren Sie MOBILORA."
+                    );
+
+                    window.location.replace("login.html");
+                    return;
+
+                } else {
+
+                    throw new Error("Unbekannter Freigabestatus: " + status);
+
+                }
+
+            } catch (error) {
+
+                console.error("MOBILORA Dashboard:", error);
+
+                headerStatus.textContent = "Kontostatus konnte nicht geladen werden";
+
+                accountStatus.textContent = "Statusprüfung fehlgeschlagen";
+
+                alert(
+                    "Dein Kontostatus konnte nicht überprüft werden. Bitte melde dich erneut an."
+                );
+
+                await supabase.auth.signOut();
+
+                window.location.replace("login.html");
+
+            }
+
+        }
+
+        logoutLink.addEventListener("click", async function(event) {
+
+            event.preventDefault();
+
+            await supabase.auth.signOut();
+
+            window.location.replace("login.html");
+
+        });
+
+        initializeCompanyDashboard();
+
+    </script>
 
 </body>
 </html>

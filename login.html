@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 
@@ -19,9 +18,11 @@
             box-sizing: border-box;
         }
 
+
         html {
             min-height: 100%;
         }
+
 
         body.login-page {
             margin: 0;
@@ -310,6 +311,13 @@
 
             box-shadow:
                 0 8px 25px rgba(213, 173, 91, 0.25);
+        }
+
+
+        .login-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
         }
 
 
@@ -707,9 +715,8 @@
 
             Deine Zugangsdaten werden vertraulich behandelt.
 
-            Der Login-Bereich wird erst nach Einrichtung einer
-            sicheren Benutzerverwaltung mit Backend und Datenbank
-            funktionsfähig.
+            Die Anmeldung erfolgt über die sichere Benutzerverwaltung
+            von MOBILORA.
 
         </div>
 
@@ -741,7 +748,21 @@
 
     <!-- JAVASCRIPT -->
 
-    <script>
+    <script type="module">
+
+        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+
+        const SUPABASE_URL = "https://iuyufiflqinqzuvraqqz.supabase.co";
+
+        const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_u93Hr1mx-602tbCFCvKh4A_SWDyRC0I";
+
+
+        const supabase = createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+        );
+
 
         const loginTabs = document.querySelectorAll(".login-tab");
 
@@ -754,6 +775,13 @@
         const registerText = document.getElementById("register-text");
 
         const loginMessage = document.getElementById("login-message");
+
+        const loginForm = document.getElementById("login-form");
+
+        const loginButton = loginForm.querySelector('button[type="submit"]');
+
+        const forgotLink = document.querySelector(".forgot-link");
+
 
 
         const roleSettings = {
@@ -798,6 +826,26 @@
             }
 
         };
+
+
+
+        /* MESSAGE FUNCTION */
+
+        function showMessage(message, isError = false) {
+
+            loginMessage.textContent = message;
+
+            loginMessage.style.display = "block";
+
+            loginMessage.style.borderColor = isError
+                ? "rgba(235, 90, 90, 0.55)"
+                : "rgba(213,173,91,0.3)";
+
+            loginMessage.style.color = isError
+                ? "#ffaaaa"
+                : "#e4c47f";
+
+        }
 
 
 
@@ -851,23 +899,283 @@
 
         /* LOGIN SUBMISSION */
 
-        document.getElementById("login-form").addEventListener(
-            "submit",
-            function(event) {
+        loginForm.addEventListener("submit", async function(event) {
 
-                event.preventDefault();
+            event.preventDefault();
 
 
-                loginMessage.textContent =
-                    "Der Login ist noch nicht mit einer Benutzerverwaltung verbunden. " +
-                    "Es wurde keine Anmeldung durchgeführt.";
+            const email =
+                document.getElementById("login-email").value.trim();
+
+            const password =
+                document.getElementById("login-password").value;
+
+            const selectedRole =
+                loginRole.value;
+
+            const originalButtonText =
+                loginButton.textContent;
 
 
-                loginMessage.style.display = "block";
+            loginButton.disabled = true;
+
+            loginButton.textContent = "Anmeldung läuft …";
+
+            loginMessage.style.display = "none";
+
+
+            try {
+
+
+                /* AUTHENTICATION */
+
+                const { data: authData, error: authError } =
+                    await supabase.auth.signInWithPassword({
+
+                        email: email,
+
+                        password: password
+
+                    });
+
+
+                if (authError) {
+                    throw authError;
+                }
+
+
+                const user = authData.user;
+
+
+                /* PROFILE CHECK */
+
+                const { data: profile, error: profileError } =
+                    await supabase
+
+                        .from("profiles")
+
+                        .select("role, status")
+
+                        .eq("id", user.id)
+
+                        .single();
+
+
+                if (profileError) {
+
+                    console.error("Profil-Abfrage fehlgeschlagen:", profileError);
+
+                    await supabase.auth.signOut();
+
+                    throw new Error(
+                        "Das MOBILORA-Profil konnte nicht geladen werden: " +
+                        profileError.message
+                    );
+
+                }
+
+
+                if (!profile) {
+
+                    await supabase.auth.signOut();
+
+                    throw new Error(
+                        "Für dieses Konto wurde noch kein MOBILORA-Profil gefunden."
+                    );
+
+                }
+
+
+
+                /* ROLE CHECK */
+
+                if (
+                    profile.role !== selectedRole &&
+
+                    !(
+                        selectedRole === "business" &&
+                        profile.role === "unternehmen"
+                    ) &&
+
+                    !(
+                        selectedRole === "driver" &&
+                        profile.role === "fahrer"
+                    )
+                ) {
+
+                    await supabase.auth.signOut();
+
+                    throw new Error(
+                        "Diese Zugangsdaten gehören nicht zum ausgewählten Kontotyp. " +
+                        "Bitte wählen Sie den richtigen Login-Bereich."
+                    );
+
+                }
+
+
+
+                /* ACCOUNT STATUS CHECK */
+
+                const accountStatus =
+                    String(profile.status || "").toLowerCase();
+
+
+                if (
+                    accountStatus === "abgelehnt" ||
+                    accountStatus === "rejected"
+                ) {
+
+                    await supabase.auth.signOut();
+
+                    throw new Error(
+                        "Ihr MOBILORA-Konto wurde nicht freigegeben. " +
+                        "Bitte kontaktieren Sie den MOBILORA-Support."
+                    );
+
+                }
+
+
+                const isApproved =
+                    accountStatus === "freigegeben" ||
+                    accountStatus === "approved";
+
+
+                const isWaiting =
+                    accountStatus === "wartet" ||
+                    accountStatus === "pending";
+
+
+                if (!isApproved && !isWaiting) {
+
+                    await supabase.auth.signOut();
+
+                    throw new Error(
+                        "Der Freigabestatus Ihres Kontos ist nicht bekannt. " +
+                        "Bitte kontaktieren Sie den MOBILORA-Support."
+                    );
+
+                }
+
+
+                /*
+                 * WAITING ACCOUNTS MAY OPEN THEIR DASHBOARD.
+                 * Dashboard data must be protected separately with RLS.
+                 */
+
+                const dashboardMode =
+                    isApproved ? "freigegeben" : "wartet";
+
+
+
+                /* DASHBOARD REDIRECT */
+
+                if (profile.role === "unternehmen") {
+
+                    window.location.href =
+                        "unternehmen-dashboard.html?status=" + dashboardMode;
+
+                } else if (profile.role === "fahrer") {
+
+                    window.location.href =
+                        "fahrer-dashboard.html?status=" + dashboardMode;
+
+                } else if (profile.role === "admin") {
+
+                    window.location.href = "admin.html";
+
+                } else {
+
+                    await supabase.auth.signOut();
+
+                    throw new Error(
+                        "Die Kontorolle ist ungültig. Bitte kontaktieren Sie MOBILORA."
+                    );
+
+                }
+
+
+            } catch (error) {
+
+                console.error("MOBILORA Login:", error);
+
+                showMessage(
+                    error.message ||
+                    "Die Anmeldung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+                    true
+                );
+
+            } finally {
+
+                loginButton.disabled = false;
+
+                loginButton.textContent = originalButtonText;
 
             }
 
-        );
+        });
+
+
+
+        /* PASSWORD RESET REQUEST */
+
+        forgotLink.addEventListener("click", async function(event) {
+
+            event.preventDefault();
+
+
+            const email =
+                document.getElementById("login-email").value.trim();
+
+
+            if (!email) {
+
+                showMessage(
+                    "Bitte geben Sie zuerst Ihre E-Mail-Adresse ein. Danach klicken Sie erneut auf „Passwort vergessen?“.",
+                    true
+                );
+
+                document.getElementById("login-email").focus();
+
+                return;
+
+            }
+
+
+            try {
+
+                const { error } =
+                    await supabase.auth.resetPasswordForEmail(email, {
+
+                        redirectTo:
+                            "https://mobilora24.de/passwort-zuruecksetzen.html"
+
+                    });
+
+
+                if (error) {
+                    throw error;
+                }
+
+
+                showMessage(
+                    "Falls für diese E-Mail-Adresse ein MOBILORA-Konto besteht, wurde eine E-Mail zum Zurücksetzen des Passworts angefordert."
+                );
+
+
+            } catch (error) {
+
+                console.error("MOBILORA Passwort-Reset:", error);
+
+                showMessage(
+                    error.message ||
+                    "Die Passwort-Zurücksetzung konnte nicht angefordert werden.",
+                    true
+                );
+
+            }
+
+        });
+
 
     </script>
 

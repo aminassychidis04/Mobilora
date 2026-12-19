@@ -2,1382 +2,404 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>MOBILORA – Admin Dashboard</title>
-    <meta name="description" content="MOBILORA Verwaltungsbereich">
-
-    <link rel="stylesheet" href="css/style.css">
-
-    <style>
-        /* =========================================
-           MOBILORA ADMIN PREMIUM DASHBOARD
-        ========================================= */
-
-        :root {
-            --admin-bg: #080f1c;
-            --admin-sidebar: #0c1626;
-            --admin-panel: #111e30;
-            --admin-panel-light: #17263a;
-            --admin-border: rgba(255,255,255,.08);
-            --admin-gold: #d6ad60;
-            --admin-gold-light: #f0d69b;
-            --admin-text: #f4f6fa;
-            --admin-muted: #93a0b4;
-            --admin-green: #45c58a;
-            --admin-red: #e16d75;
-            --admin-orange: #e6a957;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body.admin-body {
-            margin: 0;
-            min-height: 100vh;
-            background: var(--admin-bg);
-            color: var(--admin-text);
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        .admin-layout {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* SIDEBAR */
-
-        .admin-sidebar {
-            width: 265px;
-            min-width: 265px;
-            background: var(--admin-sidebar);
-            border-right: 1px solid var(--admin-border);
-            padding: 28px 20px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .admin-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 4px 8px 30px;
-            border-bottom: 1px solid var(--admin-border);
-        }
-
-        .admin-brand img {
-            width: 52px;
-            height: 52px;
-            object-fit: contain;
-        }
-
-        .admin-brand strong {
-            display: block;
-            font-size: 19px;
-            letter-spacing: 1.5px;
-        }
-
-        .admin-brand strong span {
-            color: var(--admin-gold);
-        }
-
-        .admin-brand small {
-            display: block;
-            margin-top: 5px;
-            color: var(--admin-muted);
-            font-size: 10px;
-            letter-spacing: 1.4px;
-        }
-
-        .admin-profile {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 25px 8px;
-            border-bottom: 1px solid var(--admin-border);
-        }
-
-        .admin-avatar {
-            width: 42px;
-            height: 42px;
-            border-radius: 13px;
-            display: grid;
-            place-items: center;
-            background: linear-gradient(135deg,#d6ad60,#87652c);
-            color: #111827;
-            font-weight: 800;
-            font-size: 17px;
-        }
-
-        .admin-profile strong {
-            display: block;
-            font-size: 13px;
-        }
-
-        .admin-profile span {
-            display: block;
-            color: var(--admin-muted);
-            font-size: 11px;
-            margin-top: 4px;
-        }
-
-        .admin-nav-label {
-            color: #68788e;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            margin: 28px 10px 12px;
-        }
-
-        .admin-navigation {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .admin-nav-link {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            padding: 13px 12px;
-            border-radius: 10px;
-            color: #aab6c8;
-            text-decoration: none;
-            font-size: 13px;
-            transition: .2s ease;
-        }
-
-        .admin-nav-link span {
-            color: #63748b;
-            font-size: 10px;
-            width: 19px;
-        }
-
-        .admin-nav-link:hover,
-        .admin-nav-link.active {
-            background: rgba(214,173,96,.12);
-            color: var(--admin-gold-light);
-        }
-
-        .admin-nav-link.active {
-            border-left: 3px solid var(--admin-gold);
-        }
-
-        .admin-sidebar-bottom {
-            margin-top: auto;
-            padding: 20px 8px 0;
-            border-top: 1px solid var(--admin-border);
-        }
-
-        .admin-sidebar-bottom strong {
-            display: block;
-            color: var(--admin-gold);
-            font-size: 10px;
-            letter-spacing: 1.5px;
-            margin-bottom: 8px;
-        }
-
-        .admin-sidebar-bottom p {
-            color: #718198;
-            font-size: 10px;
-            line-height: 1.7;
-        }
-
-        /* MAIN */
-
-        .admin-main {
-            flex: 1;
-            min-width: 0;
-            padding: 35px 38px;
-            max-width: 1700px;
-            margin: 0 auto;
-        }
-
-        .admin-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid var(--admin-border);
-            margin-bottom: 35px;
-        }
-
-        .admin-header .logo {
-            font-size: 21px;
-            text-decoration: none;
-            color: white;
-            letter-spacing: 1px;
-        }
-
-        .admin-header .logo span {
-            color: var(--admin-gold);
-        }
-
-        .admin-header-right {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .admin-status {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--admin-muted);
-            font-size: 12px;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--admin-green);
-            display: inline-block;
-        }
-
-        .admin-logout {
-            color: var(--admin-gold-light);
-            text-decoration: none;
-            font-size: 12px;
-        }
-
-        .admin-topline {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .admin-eyebrow {
-            color: var(--admin-gold);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin: 0 0 12px;
-        }
-
-        .admin-topline h1 {
-            font-size: clamp(29px,4vw,39px);
-            margin: 0;
-            letter-spacing: -.8px;
-        }
-
-        .admin-subtitle {
-            color: var(--admin-muted);
-            font-size: 13px;
-            margin-top: 10px;
-        }
-
-        .admin-date {
-            background: var(--admin-panel);
-            border: 1px solid var(--admin-border);
-            border-radius: 12px;
-            padding: 14px 18px;
-        }
-
-        .admin-date span {
-            display: block;
-            color: var(--admin-muted);
-            font-size: 9px;
-            letter-spacing: 1.5px;
-            margin-bottom: 8px;
-        }
-
-        .admin-date strong {
-            font-size: 12px;
-        }
-
-        /* STATISTICS */
-
-        .admin-stats {
-            display: grid;
-            grid-template-columns: repeat(4,minmax(0,1fr));
-            gap: 17px;
-            margin-bottom: 25px;
-        }
-
-        .admin-stat-card {
-            position: relative;
-            overflow: hidden;
-            padding: 22px;
-            background: linear-gradient(145deg,#14243a,#0f1b2c);
-            border: 1px solid var(--admin-border);
-            border-radius: 15px;
-        }
-
-        .admin-stat-card::after {
-            content: "";
-            position: absolute;
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            background: rgba(214,173,96,.07);
-            right: -40px;
-            top: -40px;
-        }
-
-        .admin-stat-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .admin-stat-icon {
-            width: 36px;
-            height: 36px;
-            display: grid;
-            place-items: center;
-            background: rgba(214,173,96,.12);
-            border-radius: 10px;
-            color: var(--admin-gold);
-            font-size: 16px;
-        }
-
-        .admin-stat-card > span {
-            display: block;
-            color: var(--admin-muted);
-            font-size: 11px;
-            margin-top: 18px;
-        }
-
-        .admin-stat-card strong {
-            display: block;
-            font-size: 30px;
-            margin-top: 7px;
-        }
-
-        .admin-stat-card small {
-            display: block;
-            color: #74849b;
-            font-size: 10px;
-            margin-top: 8px;
-        }
-
-        /* WELCOME */
-
-        .admin-welcome-panel {
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            padding: 30px;
-            margin-bottom: 25px;
-            background: linear-gradient(110deg,#172b43,#101d30);
-            border: 1px solid rgba(214,173,96,.2);
-            border-radius: 16px;
-        }
-
-        .admin-welcome-panel h2 {
-            font-size: 24px;
-            margin: 0 0 12px;
-        }
-
-        .admin-welcome-panel p:not(.admin-eyebrow) {
-            color: #aab6c8;
-            font-size: 12px;
-            line-height: 1.8;
-            max-width: 650px;
-            margin: 0;
-        }
-
-        .admin-welcome-icon {
-            font-size: 68px;
-            font-weight: 900;
-            color: rgba(214,173,96,.25);
-            padding: 0 25px;
-        }
-
-        /* PANELS */
-
-        .admin-content-grid {
-            display: grid;
-            grid-template-columns: 1.35fr 1fr;
-            gap: 20px;
-            margin-bottom: 22px;
-        }
-
-        .admin-panel {
-            background: var(--admin-panel);
-            border: 1px solid var(--admin-border);
-            border-radius: 15px;
-            padding: 24px;
-            margin-bottom: 22px;
-            min-width: 0;
-        }
-
-        .admin-panel-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .admin-panel-heading h2 {
-            font-size: 17px;
-            margin: 0;
-        }
-
-        .admin-panel-heading .admin-eyebrow {
-            margin-bottom: 8px;
-        }
-
-        .admin-tag {
-            padding: 7px 10px;
-            border-radius: 7px;
-            background: rgba(214,173,96,.12);
-            color: var(--admin-gold-light);
-            font-size: 9px;
-            letter-spacing: .5px;
-        }
-
-        .admin-empty-state {
-            text-align: center;
-            padding: 30px 15px;
-            border: 1px dashed rgba(255,255,255,.12);
-            border-radius: 12px;
-        }
-
-        .admin-empty-icon {
-            width: 45px;
-            height: 45px;
-            display: grid;
-            place-items: center;
-            border-radius: 12px;
-            background: rgba(214,173,96,.1);
-            color: var(--admin-gold);
-            margin: 0 auto 15px;
-            font-weight: 700;
-        }
-
-        .admin-empty-state h3 {
-            font-size: 14px;
-            margin: 0 0 8px;
-        }
-
-        .admin-empty-state p {
-            color: var(--admin-muted);
-            font-size: 11px;
-            line-height: 1.7;
-            max-width: 340px;
-            margin: 0 auto;
-        }
-
-        /* VERIFICATION */
-
-        .admin-verification-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--admin-border);
-        }
-
-        .admin-verification-item:last-child {
-            border-bottom: 0;
-        }
-
-        .admin-item-icon {
-            width: 38px;
-            height: 38px;
-            display: grid;
-            place-items: center;
-            border-radius: 10px;
-            background: rgba(214,173,96,.12);
-            color: var(--admin-gold);
-            font-weight: 700;
-        }
-
-        .admin-verification-item strong {
-            display: block;
-            font-size: 12px;
-        }
-
-        .admin-verification-item span:not(.admin-item-status) {
-            display: block;
-            color: var(--admin-muted);
-            font-size: 10px;
-            margin-top: 5px;
-        }
-
-        .admin-item-status {
-            margin-left: auto;
-            color: var(--admin-orange);
-            font-size: 10px;
-            background: rgba(230,169,87,.1);
-            padding: 6px 9px;
-            border-radius: 6px;
-        }
-
-        /* TABLE */
-
-        .admin-table-wrap {
-            width: 100%;
-            overflow-x: auto;
-        }
-
-        .admin-table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 600px;
-        }
-
-        .admin-table th {
-            text-align: left;
-            color: #8291a7;
-            font-size: 10px;
-            letter-spacing: .8px;
-            font-weight: 600;
-            padding: 13px 12px;
-            border-bottom: 1px solid var(--admin-border);
-        }
-
-        .admin-table td {
-            padding: 16px 12px;
-            border-bottom: 1px solid var(--admin-border);
-            font-size: 11px;
-            color: #c4cedc;
-        }
-
-        .admin-table tr:last-child td {
-            border-bottom: 0;
-        }
-
-        .admin-table-empty {
-            text-align: center;
-            padding: 30px !important;
-            color: var(--admin-muted) !important;
-        }
-
-        /* FOOTER */
-
-        .admin-footer {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding: 25px 0 5px;
-            border-top: 1px solid var(--admin-border);
-            color: #75849a;
-            font-size: 10px;
-        }
-
-        .admin-footer a {
-            color: var(--admin-gold);
-            text-decoration: none;
-        }
-
-
-        /* FAHRERVERWALTUNG UND LEVELSYSTEM */
-
-        .admin-driver-summary {
-            display: grid;
-            grid-template-columns: repeat(3,minmax(0,1fr));
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-
-        .admin-driver-summary-card {
-            padding: 17px;
-            border: 1px solid var(--admin-border);
-            border-radius: 11px;
-            background: rgba(8,15,28,.45);
-        }
-
-        .admin-driver-summary-card span {
-            display: block;
-            color: var(--admin-muted);
-            font-size: 10px;
-            line-height: 1.5;
-        }
-
-        .admin-driver-summary-card strong {
-            display: block;
-            color: var(--admin-text);
-            font-size: 23px;
-            margin-top: 7px;
-        }
-
-        .admin-level-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 9px;
-            border-radius: 6px;
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: .5px;
-            white-space: nowrap;
-        }
-
-        .admin-level-bronze {
-            color: #e0b18a;
-            background: rgba(176,111,62,.14);
-            border: 1px solid rgba(176,111,62,.25);
-        }
-
-        .admin-level-silver {
-            color: #d6deea;
-            background: rgba(180,195,215,.12);
-            border: 1px solid rgba(180,195,215,.25);
-        }
-
-        .admin-level-gold {
-            color: var(--admin-gold-light);
-            background: rgba(214,173,96,.12);
-            border: 1px solid rgba(214,173,96,.28);
-        }
-
-        .admin-level-platinum {
-            color: #c9e8f4;
-            background: rgba(126,190,215,.12);
-            border: 1px solid rgba(126,190,215,.28);
-        }
-
-        .admin-level-control {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            min-width: 190px;
-        }
-
-        .admin-level-control select {
-            min-width: 112px;
-            padding: 8px 9px;
-            border: 1px solid var(--admin-border);
-            border-radius: 7px;
-            background: #0c1727;
-            color: var(--admin-text);
-            font-size: 10px;
-        }
-
-        .admin-small-button {
-            padding: 8px 10px;
-            border: 1px solid rgba(214,173,96,.3);
-            border-radius: 7px;
-            background: rgba(214,173,96,.1);
-            color: var(--admin-gold-light);
-            font-size: 10px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .admin-small-button:hover {
-            background: rgba(214,173,96,.18);
-        }
-
-        .admin-driver-name {
-            display: block;
-            color: var(--admin-text);
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .admin-driver-sub {
-            display: block;
-            color: var(--admin-muted);
-            font-size: 9px;
-        }
-
-        .admin-admin-note {
-            padding: 13px 15px;
-            margin-top: 16px;
-            border: 1px solid rgba(230,169,87,.2);
-            border-radius: 9px;
-            background: rgba(230,169,87,.07);
-            color: #d5bd94;
-            font-size: 10px;
-            line-height: 1.7;
-        }
-
-        .admin-action-message {
-            display: none;
-            margin-top: 12px;
-            color: var(--admin-green);
-            font-size: 11px;
-        }
-
-        @media (max-width: 760px) {
-            .admin-driver-summary {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .admin-driver-summary {
-                grid-template-columns: 1fr;
-            }
-
-            .admin-level-control {
-                min-width: 0;
-                flex-wrap: wrap;
-            }
-        }
-
-        /* RESPONSIVE */
-
-        @media (max-width: 1100px) {
-            .admin-stats {
-                grid-template-columns: repeat(2,minmax(0,1fr));
-            }
-
-            .admin-content-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 760px) {
-            .admin-layout {
-                display: block;
-            }
-
-            .admin-sidebar {
-                width: 100%;
-                min-width: 0;
-                padding: 15px;
-            }
-
-            .admin-brand {
-                padding-bottom: 15px;
-            }
-
-            .admin-profile {
-                padding: 15px 8px;
-            }
-
-            .admin-navigation {
-                display: grid;
-                grid-template-columns: repeat(2,minmax(0,1fr));
-            }
-
-            .admin-nav-label {
-                grid-column: 1 / -1;
-                margin-top: 16px;
-            }
-
-            .admin-sidebar-bottom {
-                display: none;
-            }
-
-            .admin-main {
-                padding: 25px 16px;
-            }
-
-            .admin-header {
-                margin-bottom: 25px;
-            }
-
-            .admin-topline {
-                display: block;
-            }
-
-            .admin-date {
-                display: inline-block;
-                margin-top: 15px;
-            }
-
-            .admin-welcome-panel {
-                padding: 22px;
-            }
-
-            .admin-welcome-icon {
-                display: none;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .admin-stats {
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
-            }
-
-            .admin-stat-card {
-                padding: 15px;
-            }
-
-            .admin-stat-card strong {
-                font-size: 24px;
-            }
-
-            .admin-navigation {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .admin-panel {
-                padding: 17px;
-            }
-
-            .admin-header-right {
-                gap: 10px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOBILORA – Admin Dashboard</title>
+<style>
+:root{--bg:#080f1c;--side:#0c1626;--panel:#111e30;--line:rgba(255,255,255,.08);--gold:#d6ad60;--gold2:#f0d69b;--text:#f4f6fa;--muted:#93a0b4;--green:#45c58a;--red:#e16d75;--orange:#e6a957}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:13px Arial,Helvetica,sans-serif;min-height:100vh;display:flex}
+a{color:inherit;text-decoration:none}
+.logo{font-size:21px;font-weight:700;letter-spacing:1.5px}.logo span{color:var(--gold)}
+
+/* Sidebar */
+aside{width:240px;min-width:240px;background:var(--side);border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:6px}
+aside .logo{padding:0 10px 22px;border-bottom:1px solid var(--line);margin-bottom:14px}
+aside small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;margin-top:5px;font-weight:400}
+aside nav a{display:block;padding:12px;border-radius:10px;color:#aab6c8}
+aside nav a:hover{background:rgba(214,173,96,.12);color:var(--gold2)}
+#adminMail{margin-top:auto;color:var(--muted);font-size:11px;padding:10px;word-break:break-all}
+
+/* Main */
+main{flex:1;min-width:0;padding:32px 38px;max-width:1500px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+header a{color:var(--gold2);font-size:12px}
+h1{font-size:34px;letter-spacing:-.8px}
+.eyebrow{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:8px}
+.sub{color:var(--muted);margin:8px 0 26px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat{padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#14243a,#0f1b2c)}
+.stat span{color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:30px;margin-top:8px}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:22px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.panel-head h2{font-size:17px}
+.tag{padding:7px 10px;border-radius:7px;background:rgba(214,173,96,.12);color:var(--gold2);font-size:9px;letter-spacing:.5px}
+.msg{color:var(--muted);font-size:11px;line-height:1.7}
+.empty{text-align:center;padding:28px 15px;border:1px dashed rgba(255,255,255,.12);border-radius:12px;color:var(--muted);font-size:11px;line-height:1.7}
+.empty h3{color:var(--text);font-size:14px;margin-bottom:6px}
+.note{margin-top:14px;padding:12px 14px;border:1px solid rgba(230,169,87,.2);border-radius:9px;background:rgba(230,169,87,.07);color:#d5bd94;font-size:10px;line-height:1.7}
+
+/* Freigaben */
+.list{display:grid;gap:12px}
+.card{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;border:1px solid var(--line);border-radius:11px;background:rgba(8,15,28,.4)}
+.card strong{display:block;font-size:12px}
+.card span{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+.card .wait{color:var(--orange)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn{padding:8px 11px;border-radius:7px;font-size:10px;font-weight:700;border:1px solid rgba(69,197,138,.35);background:rgba(69,197,138,.1);color:#8ee0b8}
+.btn.no{border-color:rgba(225,109,117,.35);background:rgba(225,109,117,.1);color:#f1a0a5}
+.btn.gold{border-color:rgba(214,173,96,.3);background:rgba(214,173,96,.1);color:var(--gold2)}
+.btn:disabled{opacity:.5;cursor:wait}
+#approvalMessage{display:none;margin-top:12px;font-size:11px}
+
+/* Tabelle */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th{text-align:left;color:#8291a7;font-size:10px;letter-spacing:.8px;padding:12px;border-bottom:1px solid var(--line)}
+td{padding:15px 12px;font-size:11px;color:#c4cedc;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td b{display:block;color:var(--text);margin-bottom:3px}
+td small{color:var(--muted);font-size:9px}
+select{padding:8px;border:1px solid var(--line);border-radius:7px;background:#0c1727;color:var(--text);font-size:10px}
+.badge{padding:6px 9px;border-radius:6px;font-size:9px;font-weight:700;border:1px solid}
+.bronze{color:#e0b18a;background:rgba(176,111,62,.14);border-color:rgba(176,111,62,.25)}
+.silber{color:#d6deea;background:rgba(180,195,215,.12);border-color:rgba(180,195,215,.25)}
+.gold{color:var(--gold2);background:rgba(214,173,96,.12);border-color:rgba(214,173,96,.28)}
+.platin{color:#c9e8f4;background:rgba(126,190,215,.12);border-color:rgba(126,190,215,.28)}
+
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:22px;border-top:1px solid var(--line);color:#75849a;font-size:10px}
+footer a{color:var(--gold)}
+
+@media(max-width:1000px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  body{display:block}
+  aside{width:100%;min-width:0;padding:15px}
+  aside nav{display:grid;grid-template-columns:1fr 1fr}
+  #adminMail{display:none}
+  main{padding:22px 16px}
+  .card{flex-direction:column;align-items:flex-start}
+}
+</style>
 </head>
-
-<body class="admin-body">
-
-    <div class="admin-layout">
-
-        <!-- =================================
-             SEITENLEISTE
-        ================================== -->
-
-        <aside class="admin-sidebar">
-
-            <a href="index.html" class="admin-brand">
-                <img src="1 (2).png" alt="MOBILORA Logo">
-                <div>
-                    <strong>MOBIL<span>ORA</span></strong>
-                    <small>ADMIN CONTROL CENTER</small>
-                </div>
-            </a>
-
-            <div class="admin-profile">
-                <div class="admin-avatar">M</div>
-                <div>
-                    <strong>MOBILORA ADMIN</strong>
-                    <span>Administration</span>
-                </div>
-            </div>
-
-            <nav class="admin-navigation">
-
-                <p class="admin-nav-label">HAUPTMENÜ</p>
-
-                <a href="#dashboard" class="admin-nav-link active">
-                    <span>01</span>
-                    Übersicht
-                </a>
-
-                <a href="#auftraege" class="admin-nav-link">
-                    <span>02</span>
-                    Aufträge
-                </a>
-
-                <a href="#fahrer" class="admin-nav-link">
-                    <span>03</span>
-                    Fahrer
-                </a>
-
-                <a href="#fahrerverwaltung" class="admin-nav-link">
-                    <span>04</span>
-                    Fahrerlevel
-                </a>
-
-                <a href="#unternehmen" class="admin-nav-link">
-                    <span>05</span>
-                    Unternehmen
-                </a>
-
-                <a href="#angebote" class="admin-nav-link">
-                    <span>06</span>
-                    Fahrerangebote
-                </a>
-
-                <p class="admin-nav-label">VERWALTUNG</p>
-
-                <a href="#verifizierung" class="admin-nav-link">
-                    <span>07</span>
-                    Verifizierung
-                </a>
-
-                <a href="#aktivitaeten" class="admin-nav-link">
-                    <span>08</span>
-                    Aktivitäten
-                </a>
-
-            </nav>
-
-            <div class="admin-sidebar-bottom">
-                <strong>MOBILORA PREMIUM</strong>
-                <p>
-                    Die digitale Plattform für Fahrzeugüberführungen.
-                    Alle Verwaltungsbereiche an einem Ort.
-                </p>
-            </div>
-
-        </aside>
-
-
-        <!-- =================================
-             HAUPTBEREICH
-        ================================== -->
-
-        <main class="admin-main" id="dashboard">
-
-            <header class="admin-header">
-
-                <a href="index.html" class="logo">
-                    MOBIL<span>ORA</span>
-                </a>
-
-                <div class="admin-header-right">
-
-                    <span class="admin-status">
-                        <span class="status-dot"></span>
-                        Entwicklungsphase
-                    </span>
-
-                    <a href="index.html" class="admin-logout">
-                        Website öffnen →
-                    </a>
-
-                </div>
-
-            </header>
-
-
-            <!-- WILLKOMMEN -->
-
-            <section class="admin-topline">
-
-                <div>
-                    <p class="admin-eyebrow">VERWALTUNGSZENTRALE</p>
-
-                    <h1>Dashboard</h1>
-
-                    <p class="admin-subtitle">
-                        Willkommen zurück bei MOBILORA.
-                        Hier verwaltest du deine gesamte Plattform.
-                    </p>
-                </div>
-
-                <div class="admin-date">
-                    <span>PLATTFORMSTATUS</span>
-                    <strong>
-                        <span class="status-dot"></span>
-                        Entwicklungsphase
-                    </strong>
-                </div>
-
-            </section>
-
-
-            <!-- KENNZAHLEN -->
-
-            <section class="admin-stats">
-
-                <article class="admin-stat-card">
-
-                    <div class="admin-stat-top">
-                        <div class="admin-stat-icon">↗</div>
-                    </div>
-
-                    <span>Aufträge insgesamt</span>
-                    <strong>–</strong>
-                    <small>Alle eingegangenen Aufträge</small>
-
-                </article>
-
-
-                <article class="admin-stat-card">
-
-                    <div class="admin-stat-top">
-                        <div class="admin-stat-icon">F</div>
-                    </div>
-
-                    <span>Registrierte Fahrer</span>
-                    <strong>–</strong>
-                    <small>Alle Fahrerprofile</small>
-
-                </article>
-
-
-                <article class="admin-stat-card">
-
-                    <div class="admin-stat-top">
-                        <div class="admin-stat-icon">U</div>
-                    </div>
-
-                    <span>Unternehmen</span>
-                    <strong>–</strong>
-                    <small>Registrierte Geschäftskunden</small>
-
-                </article>
-
-
-                <article class="admin-stat-card">
-
-                    <div class="admin-stat-top">
-                        <div class="admin-stat-icon">✓</div>
-                    </div>
-
-                    <span>Prüfungen offen</span>
-                    <strong>–</strong>
-                    <small>Warten auf deine Freigabe</small>
-
-                </article>
-
-            </section>
-
-
-            <!-- WILLKOMMEN PANEL -->
-
-            <section class="admin-welcome-panel">
-
-                <div>
-
-                    <p class="admin-eyebrow">
-                        MOBILORA CONTROL CENTER
-                    </p>
-
-                    <h2>Du hast die Kontrolle.</h2>
-
-                    <p>
-                        Prüfe neue Registrierungen, verwalte eingegangene
-                        Aufträge und entscheide selbst, welchen Fahrern
-                        du passende Überführungen anbietest.
-                    </p>
-
-                </div>
-
-                <div class="admin-welcome-icon">M</div>
-
-            </section>
-
-
-            <!-- AUFTRÄGE UND VERIFIZIERUNG -->
-
-            <section class="admin-content-grid">
-
-
-                <article class="admin-panel" id="auftraege">
-
-                    <div class="admin-panel-heading">
-
-                        <div>
-                            <p class="admin-eyebrow">
-                                AUFTRAGSVERWALTUNG
-                            </p>
-
-                            <h2>Neue Aufträge</h2>
-                        </div>
-
-                        <span class="admin-tag">
-                            EINGANG
-                        </span>
-
-                    </div>
-
-                    <div class="admin-empty-state">
-
-                        <div class="admin-empty-icon">01</div>
-
-                        <h3>Noch keine Aufträge</h3>
-
-                        <p>
-                            Neue Unternehmensaufträge werden hier angezeigt,
-                            sobald die Plattform mit der Datenbank verbunden ist.
-                        </p>
-
-                    </div>
-
-                </article>
-
-
-                <article class="admin-panel" id="verifizierung">
-
-                    <div class="admin-panel-heading">
-
-                        <div>
-                            <p class="admin-eyebrow">
-                                KONTOFREIGABE
-                            </p>
-
-                            <h2>Verifizierungen</h2>
-                        </div>
-
-                        <span class="admin-tag">
-                            PRÜFUNG
-                        </span>
-
-                    </div>
-
-
-                    <div class="admin-verification-item" id="fahrer">
-
-                        <div class="admin-item-icon">F</div>
-
-                        <div>
-                            <strong>Fahrer</strong>
-                            <span>Führerschein und Identität prüfen</span>
-                        </div>
-
-                        <span class="admin-item-status">
-                            Offen
-                        </span>
-
-                    </div>
-
-
-                    <div class="admin-verification-item" id="unternehmen">
-
-                        <div class="admin-item-icon">U</div>
-
-                        <div>
-                            <strong>Unternehmen</strong>
-                            <span>Registrierung kontrollieren</span>
-                        </div>
-
-                        <span class="admin-item-status">
-                            Offen
-                        </span>
-
-                    </div>
-
-                </article>
-
-            </section>
-
-
-            <!-- FAHRERVERWALTUNG UND LEVELSYSTEM -->
-
-            <section class="admin-panel" id="fahrerverwaltung">
-
-                <div class="admin-panel-heading">
-
-                    <div>
-                        <p class="admin-eyebrow">FAHRERLEISTUNG UND VERTRAUEN</p>
-                        <h2>Fahrerlevel und Kilometerkontrolle</h2>
-                    </div>
-
-                    <span class="admin-tag">ADMIN-VERWALTUNG</span>
-
-                </div>
-
-                <div class="admin-driver-summary">
-
-                    <div class="admin-driver-summary-card">
-                        <span>Bestätigte Gesamtkilometer</span>
-                        <strong>28.450 km</strong>
-                    </div>
-
-                    <div class="admin-driver-summary-card">
-                        <span>Abgeschlossene Überführungen</span>
-                        <strong>124</strong>
-                    </div>
-
-                    <div class="admin-driver-summary-card">
-                        <span>Fahrer mit Profil-Level</span>
-                        <strong>1</strong>
-                    </div>
-
-                </div>
-
-                <div class="admin-table-wrap">
-
-                    <table class="admin-table">
-                        <thead>
-                            <tr>
-                                <th>FAHRER</th>
-                                <th>LEVEL</th>
-                                <th>KILOMETER</th>
-                                <th>AUFTRÄGE</th>
-                                <th>BEWERTUNG</th>
-                                <th>LEVEL ANPASSEN</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr>
-                                <td>
-                                    <span class="admin-driver-name">Max Mustermann</span>
-                                    <span class="admin-driver-sub">Beispielprofil · Fahrer-ID: DEMO-001</span>
-                                </td>
-                                <td>
-                                    <span class="admin-level-badge admin-level-gold" id="maxLevelBadge">GOLD</span>
-                                </td>
-                                <td>28.450 km</td>
-                                <td>124</td>
-                                <td>4,9 / 5</td>
-                                <td>
-                                    <div class="admin-level-control">
-                                        <select id="maxLevelSelect" aria-label="Fahrerlevel für Max auswählen">
-                                            <option value="bronze">Bronze</option>
-                                            <option value="silber">Silber</option>
-                                            <option value="gold" selected>Gold</option>
-                                            <option value="platin">Platin</option>
-                                        </select>
-                                        <button type="button" class="admin-small-button" onclick="changeMaxLevel()">
-                                            Speichern
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                </div>
-
-                <p class="admin-action-message" id="levelChangeMessage" role="status">
-                    Das Level wurde in dieser Vorschau geändert.
-                </p>
-
-                <div class="admin-admin-note">
-                    <strong>Wichtig:</strong> Die Levelberechnung soll später automatisch anhand
-                    bestätigter Aufträge, Zuverlässigkeit, Bewertungen und gültiger Dokumente
-                    erfolgen. Du kannst als Admin begründet manuell eingreifen. Kilometer dürfen
-                    nur aus erfolgreich abgeschlossenen und bestätigten Überführungen übernommen
-                    werden. Änderungen werden im echten System mit Admin-ID, Zeitpunkt und
-                    Begründung protokolliert. Die hier gezeigten Fahrerdaten sind Beispieldaten.
-                </div>
-
-            </section>
-
-
-            <!-- AUFTRAGSANGEBOTE -->
-
-            <section class="admin-panel admin-offers-panel" id="angebote">
-
-                <div class="admin-panel-heading">
-
-                    <div>
-                        <p class="admin-eyebrow">
-                            FAHRERZUWEISUNG
-                        </p>
-
-                        <h2>Auftragsangebote</h2>
-                    </div>
-
-                    <span class="admin-tag">
-                        KONTROLLE DURCH MOBILORA
-                    </span>
-
-                </div>
-
-
-                <div class="admin-empty-state">
-
-                    <div class="admin-empty-icon">02</div>
-
-                    <h3>Noch keine Angebote</h3>
-
-                    <p>
-                        Hier kannst du später Fahrer auswählen,
-                        Auftragsangebote versenden und ihre Antworten verfolgen.
-                        Du behältst jederzeit die Kontrolle über die Zuweisung.
-                    </p>
-
-                </div>
-
-            </section>
-
-
-            <!-- AKTIVITÄTEN -->
-
-            <section class="admin-panel" id="aktivitaeten">
-
-                <div class="admin-panel-heading">
-
-                    <div>
-                        <p class="admin-eyebrow">
-                            PLATTFORMÜBERSICHT
-                        </p>
-
-                        <h2>Letzte Aktivitäten</h2>
-                    </div>
-
-                    <span class="admin-tag">
-                        LIVE NACH ANBINDUNG
-                    </span>
-
-                </div>
-
-
-                <div class="admin-table-wrap">
-
-                    <table class="admin-table">
-
-                        <thead>
-                            <tr>
-                                <th>AKTIVITÄT</th>
-                                <th>BEREICH</th>
-                                <th>STATUS</th>
-                                <th>ZEITPUNKT</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            <tr>
-                                <td colspan="4" class="admin-table-empty">
-                                    Noch keine Aktivitäten vorhanden.
-                                    Die Anzeige wird nach der Datenbankanbindung aktiviert.
-                                </td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </section>
-
-
-            <!-- FOOTER -->
-
-            <footer class="admin-footer">
-
-                <span>© 2026 MOBILORA</span>
-
-                <span>
-                    Die digitale Plattform für Fahrzeugüberführungen
-                </span>
-
-                <a href="index.html">
-                    Zur öffentlichen Website
-                </a>
-
-            </footer>
-
-        </main>
-
+<body>
+
+<aside>
+  <a href="index.html" class="logo">MOBIL<span>ORA</span><small>ADMIN CONTROL CENTER</small></a>
+  <nav>
+    <a href="#dashboard">Übersicht</a>
+    <a href="#freigaben">Freigaben</a>
+    <a href="#fahrerlevel">Fahrerlevel</a>
+    <a href="#auftraege">Aufträge</a>
+    <a href="#aktivitaeten">Aktivitäten</a>
+  </nav>
+  <div id="adminMail">Administration</div>
+</aside>
+
+<main id="dashboard">
+  <header>
+    <span class="msg">● Entwicklungsphase</span>
+    <a href="#" onclick="logoutAdmin();return false;">Abmelden</a>
+  </header>
+
+  <p class="eyebrow">VERWALTUNGSZENTRALE</p>
+  <h1>Dashboard</h1>
+  <p class="sub">Willkommen zurück bei MOBILORA. Hier verwaltest du deine gesamte Plattform.</p>
+
+  <section class="stats">
+    <div class="stat"><span>Aufträge insgesamt</span><strong>–</strong></div>
+    <div class="stat"><span>Registrierte Fahrer</span><strong id="statDrivers">–</strong></div>
+    <div class="stat"><span>Unternehmen</span><strong id="statCompanies">–</strong></div>
+    <div class="stat"><span>Freigaben offen</span><strong id="statPending">–</strong></div>
+  </section>
+
+  <!-- Freigaben -->
+  <section class="panel" id="freigaben">
+    <div class="panel-head">
+      <div><p class="eyebrow">REGISTRIERUNGEN</p><h2>Fahrer und Unternehmen freigeben</h2></div>
+      <span class="tag" id="approvalCount">LÄDT ...</span>
     </div>
+    <div class="list" id="approvalList"><p class="msg">Registrierungen werden geladen ...</p></div>
+    <p id="approvalMessage" role="status"></p>
+  </section>
 
+  <!-- Fahrerlevel (Vorschau) -->
+  <section class="panel" id="fahrerlevel">
+    <div class="panel-head">
+      <div><p class="eyebrow">FAHRERLEISTUNG UND VERTRAUEN</p><h2>Fahrerlevel und Kilometerkontrolle</h2></div>
+      <span class="tag">VORSCHAU</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>FAHRER</th><th>LEVEL</th><th>KILOMETER</th><th>AUFTRÄGE</th><th>BEWERTUNG</th><th>LEVEL ANPASSEN</th></tr></thead>
+        <tbody><tr>
+          <td><b>Max Mustermann</b><small>Beispielprofil · DEMO-001</small></td>
+          <td><span class="badge gold" id="levelBadge">GOLD</span></td>
+          <td>28.450 km</td><td>124</td><td>4,9 / 5</td>
+          <td>
+            <select id="levelSelect">
+              <option value="bronze">Bronze</option><option value="silber">Silber</option>
+              <option value="gold" selected>Gold</option><option value="platin">Platin</option>
+            </select>
+            <button class="btn gold" onclick="changeLevel()">Speichern</button>
+          </td>
+        </tr></tbody>
+      </table>
+    </div>
+    <p class="msg" id="levelMessage" style="display:none;margin-top:12px;color:var(--green)"></p>
+    <div class="note"><strong>Hinweis:</strong> Beispieldaten. Das Level wird noch nicht gespeichert. Später soll es automatisch aus bestätigten Aufträgen, Bewertungen und gültigen Dokumenten berechnet werden, mit manuellem Admin-Eingriff und Protokoll.</div>
+  </section>
 
-    <script>
-        function changeMaxLevel() {
-            const select = document.getElementById("maxLevelSelect");
-            const badge = document.getElementById("maxLevelBadge");
-            const message = document.getElementById("levelChangeMessage");
+  <!-- Aufträge & Angebote -->
+  <section class="panel" id="auftraege">
+    <div class="panel-head">
+      <div><p class="eyebrow">AUFTRAGSVERWALTUNG</p><h2>Aufträge und Fahreranfragen</h2></div>
+      <span class="tag">EINGANG</span>
+    </div>
+    <div class="empty"><h3>Noch keine Aufträge</h3>Neue Unternehmensaufträge und Angebote erscheinen hier, sobald die Datenbank angebunden ist.</div>
+  </section>
 
-            const levels = {
-                bronze: {
-                    label: "BRONZE",
-                    className: "admin-level-bronze"
-                },
-                silber: {
-                    label: "SILBER",
-                    className: "admin-level-silver"
-                },
-                gold: {
-                    label: "GOLD",
-                    className: "admin-level-gold"
-                },
-                platin: {
-                    label: "PLATIN",
-                    className: "admin-level-platinum"
-                }
-            };
+  <!-- Aktivitäten -->
+  <section class="panel" id="aktivitaeten">
+    <div class="panel-head">
+      <div><p class="eyebrow">PLATTFORMÜBERSICHT</p><h2>Letzte Aktivitäten</h2></div>
+      <span class="tag">LIVE NACH ANBINDUNG</span>
+    </div>
+    <div class="empty">Noch keine Aktivitäten vorhanden.</div>
+  </section>
 
-            const selectedLevel = levels[select.value];
+  <footer>
+    <span>© 2026 MOBILORA</span>
+    <span>Die digitale Plattform für Fahrzeugüberführungen</span>
+    <a href="index.html">Zur öffentlichen Website</a>
+  </footer>
+</main>
 
-            badge.textContent = selectedLevel.label;
-            badge.className = "admin-level-badge " + selectedLevel.className;
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-            message.style.display = "block";
-            message.textContent =
-                "Vorschau: Das Level von Max wurde auf " +
-                selectedLevel.label +
-                " gesetzt. Diese Änderung wird noch nicht dauerhaft gespeichert.";
-        }
-    </script>
+const SUPABASE_URL = "https://iuyufiflqinqzuvraqqz.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_u93Hr1mx-602tbCFCvKh4A_SWDyRC0I";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function showApprovalMessage(message, isError = false) {
+    const element = document.getElementById("approvalMessage");
+    element.style.display = "block";
+    element.style.color = isError ? "var(--red)" : "var(--green)";
+    element.textContent = message;
+}
+
+async function checkAdminAccess() {
+    const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+        window.location.href = "login.html";
+        return false;
+    }
+
+    const user = sessionData.session.user;
+
+    const { data: profile, error } = await supabase
+        .from("profiles")
+        .select("id, role, status, email")
+        .eq("id", user.id)
+        .single();
+
+    if (error || !profile ||
+        profile.role !== "admin" ||
+        profile.status !== "freigegeben") {
+
+        alert("Du hast keinen freigegebenen Admin-Zugang.");
+        await supabase.auth.signOut();
+        window.location.href = "login.html";
+        return false;
+    }
+
+    document.getElementById("adminMail").textContent =
+        profile.email || user.email || "Administration";
+
+    return true;
+}
+
+async function loadApprovals() {
+    const list = document.getElementById("approvalList");
+    const count = document.getElementById("approvalCount");
+
+    list.innerHTML = '<p class="msg">Registrierungen werden geladen ...</p>';
+
+    const { data, error } = await supabase
+        .from("profiles")
+        .select("id, email, role, status, first_name, last_name, created_at")
+        .in("role", ["fahrer", "unternehmen"])
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        list.innerHTML = "";
+        showApprovalMessage("Fehler beim Laden: " + error.message, true);
+        count.textContent = "FEHLER";
+        return;
+    }
+
+    const profiles = data || [];
+
+    const drivers = profiles.filter(p => p.role === "fahrer");
+    const companies = profiles.filter(p => p.role === "unternehmen");
+
+    const pending = profiles.filter(p =>
+        p.status === "wartet" || p.status === "pending"
+    );
+
+    document.getElementById("statDrivers").textContent = drivers.length;
+    document.getElementById("statCompanies").textContent = companies.length;
+    document.getElementById("statPending").textContent = pending.length;
+
+    count.textContent = pending.length + " OFFEN";
+
+    if (pending.length === 0) {
+        list.innerHTML = `
+            <div class="empty">
+                <h3>Keine offenen Freigaben</h3>
+                Aktuell warten keine Fahrer oder Unternehmen auf deine Prüfung.
+            </div>`;
+        return;
+    }
+
+    list.innerHTML = pending.map(profile => {
+        const name = [
+            profile.first_name,
+            profile.last_name
+        ].filter(Boolean).join(" ") || "Name nicht hinterlegt";
+
+        const role = profile.role === "fahrer" ? "Fahrer" : "Unternehmen";
+
+        const date = profile.created_at
+            ? new Date(profile.created_at).toLocaleString("de-DE")
+            : "Nicht angegeben";
+
+        return `
+            <article class="card">
+                <div>
+                    <strong>${escapeHtml(name)} · ${role}</strong>
+                    <span>${escapeHtml(profile.email || "Keine E-Mail")}</span>
+                    <span>Registriert: ${escapeHtml(date)}</span>
+                    <span class="wait">Wartet auf Freigabe</span>
+                </div>
+
+                <div class="actions">
+                    <button class="btn"
+                        data-approve="${escapeHtml(profile.id)}">
+                        Freigeben
+                    </button>
+
+                    <button class="btn no"
+                        data-reject="${escapeHtml(profile.id)}">
+                        Ablehnen
+                    </button>
+                </div>
+            </article>`;
+    }).join("");
+
+    list.querySelectorAll("[data-approve]").forEach(button => {
+        button.addEventListener("click", () => {
+            updateApproval(button.dataset.approve, "freigegeben", button);
+        });
+    });
+
+    list.querySelectorAll("[data-reject]").forEach(button => {
+        button.addEventListener("click", () => {
+            updateApproval(button.dataset.reject, "abgelehnt", button);
+        });
+    });
+}
+
+async function updateApproval(userId, newStatus, button) {
+    const action = newStatus === "freigegeben"
+        ? "freigeben"
+        : "ablehnen";
+
+    if (!confirm("Möchtest du dieses Konto wirklich " + action + "?")) {
+        return;
+    }
+
+    button.disabled = true;
+
+    const { error } = await supabase
+        .from("profiles")
+        .update({
+            status: newStatus,
+            updated_at: new Date().toISOString()
+        })
+        .eq("id", userId);
+
+    if (error) {
+        showApprovalMessage(
+            "Die Änderung ist fehlgeschlagen: " + error.message,
+            true
+        );
+        button.disabled = false;
+        return;
+    }
+
+    showApprovalMessage(
+        newStatus === "freigegeben"
+            ? "Das Konto wurde erfolgreich freigegeben."
+            : "Das Konto wurde abgelehnt."
+    );
+
+    await loadApprovals();
+}
+
+function changeLevel() {
+    const select = document.getElementById("levelSelect");
+    const badge = document.getElementById("levelBadge");
+    const message = document.getElementById("levelMessage");
+
+    const levels = {
+        bronze: { label: "BRONZE", className: "bronze" },
+        silber: { label: "SILBER", className: "silber" },
+        gold: { label: "GOLD", className: "gold" },
+        platin: { label: "PLATIN", className: "platin" }
+    };
+
+    const selected = levels[select.value];
+
+    badge.textContent = selected.label;
+    badge.className = "badge " + selected.className;
+
+    message.style.display = "block";
+    message.textContent =
+        "Vorschau: Das Level wurde geändert. Es wird noch nicht dauerhaft gespeichert.";
+}
+
+async function logoutAdmin() {
+    await supabase.auth.signOut();
+    window.location.href = "login.html";
+}
+
+window.changeLevel = changeLevel;
+window.logoutAdmin = logoutAdmin;
+
+const hasAdminAccess = await checkAdminAccess();
+
+if (hasAdminAccess) {
+    await loadApprovals();
+}
+</script>
+
 </body>
 </html>
