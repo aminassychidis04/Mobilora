@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -874,7 +873,13 @@
 </footer>
 
 
-<script>
+<script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    // MOBILORA Supabase-Verbindung
+    const SUPABASE_URL = "https://iuyufiflqinqzuvraqqz.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_u93Hr1mx-602tbCFCvKh4A_SWDyRC0I";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
     const companyChoice = document.getElementById("companyChoice");
     const driverChoice = document.getElementById("driverChoice");
@@ -883,12 +888,9 @@
     const accountChoice = document.getElementById("accountChoice");
 
     function selectAccount(type) {
-
         accountChoice.style.display = "none";
-
         companyForm.classList.remove("active");
         driverForm.classList.remove("active");
-
         companyChoice.classList.remove("selected");
         driverChoice.classList.remove("selected");
 
@@ -902,27 +904,21 @@
             driverChoice.classList.add("selected");
         }
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function backToChoice() {
-
         companyForm.classList.remove("active");
         driverForm.classList.remove("active");
-
         accountChoice.style.display = "grid";
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function checkPasswords(form) {
+    // Die HTML-Buttons verwenden onclick-Attribute.
+    window.selectAccount = selectAccount;
+    window.backToChoice = backToChoice;
 
+    function checkPasswords(form) {
         const password = form.querySelector('input[name="password"]');
         const confirmation = form.querySelector('input[name="passwordConfirm"]');
 
@@ -931,38 +927,105 @@
             confirmation.focus();
             return false;
         }
-
         return true;
     }
 
-    companyForm.addEventListener("submit", function(event) {
-        event.preventDefault();
+    function formValue(form, name) {
+        return form.elements.namedItem(name)?.value?.trim() || "";
+    }
 
-        if (!checkPasswords(companyForm)) {
-            return;
+    async function registerUser(form, role, button) {
+        if (!checkPasswords(form)) return;
+
+        const email = formValue(form, "email");
+        const password = formValue(form, "password");
+        const originalButtonText = button.textContent;
+
+        button.disabled = true;
+        button.textContent = "Registrierung wird verarbeitet …";
+
+        try {
+            let profileData;
+
+            if (role === "unternehmen") {
+                profileData = {
+                    role: "unternehmen",
+                    company_name: formValue(form, "companyName"),
+                    company_type: formValue(form, "companyType"),
+                    contact_person: formValue(form, "companyContact"),
+                    phone: formValue(form, "companyPhone"),
+                    street: formValue(form, "companyStreet"),
+                    postal_code: formValue(form, "companyZip"),
+                    city: formValue(form, "companyCity"),
+                    country: formValue(form, "companyCountry"),
+                    approval_status: "pending"
+                };
+            } else {
+                profileData = {
+                    role: "fahrer",
+                    first_name: formValue(form, "firstName"),
+                    last_name: formValue(form, "lastName"),
+                    birth_date: formValue(form, "birthDate"),
+                    phone: formValue(form, "phone"),
+                    street: formValue(form, "street"),
+                    postal_code: formValue(form, "zip"),
+                    city: formValue(form, "city"),
+                    country: formValue(form, "country"),
+                    license_class: formValue(form, "licenseClass"),
+                    experience: formValue(form, "experience"),
+                    approval_status: "pending"
+                };
+            }
+
+            const { data, error } = await supabase.auth.signUp({
+                email,
+                password,
+                options: {
+                    data: profileData,
+                    emailRedirectTo: "https://mobilora24.de/login.html"
+                }
+            });
+
+            if (error) throw error;
+
+            if (data.user) {
+                alert(
+                    "Vielen Dank für Ihre Registrierung bei MOBILORA.\n\n" +
+                    "Wir haben eine Bestätigungs-E-Mail an " + email + " gesendet.\n" +
+                    "Bitte öffnen Sie die E-Mail und bestätigen Sie Ihre Adresse.\n\n" +
+                    "Ihr Konto bleibt bis zur Prüfung durch MOBILORA zunächst nicht freigeschaltet."
+                );
+                form.reset();
+                backToChoice();
+            }
+        } catch (error) {
+            console.error("MOBILORA Registrierung:", error);
+            let message = error.message || "Unbekannter Fehler";
+
+            if (message.toLowerCase().includes("already registered")) {
+                message = "Diese E-Mail-Adresse ist bereits registriert. Bitte melden Sie sich an oder verwenden Sie eine andere Adresse.";
+            } else if (message.toLowerCase().includes("password")) {
+                message = "Das Passwort erfüllt die Anforderungen von Supabase nicht. Bitte verwenden Sie mindestens 12 Zeichen.";
+            }
+
+            alert("Die Registrierung konnte nicht abgeschlossen werden:\n\n" + message);
+        } finally {
+            button.disabled = false;
+            button.textContent = originalButtonText;
         }
+    }
 
-        alert(
-            "Die Registrierungsoberfläche ist vorbereitet. " +
-            "Die tatsächliche Kontoerstellung wird nach der " +
-            "Backend-Anbindung aktiviert."
-        );
+    companyForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        const button = companyForm.querySelector('button[type="submit"]');
+        await registerUser(companyForm, "unternehmen", button);
     });
 
-    driverForm.addEventListener("submit", function(event) {
+    driverForm.addEventListener("submit", async function(event) {
         event.preventDefault();
-
-        if (!checkPasswords(driverForm)) {
-            return;
-        }
-
-        alert(
-            "Die Registrierungsoberfläche ist vorbereitet. " +
-            "Die tatsächliche Kontoerstellung wird nach der " +
-            "Backend-Anbindung aktiviert."
-        );
+        const button = driverForm.querySelector('button[type="submit"]');
+        await registerUser(driverForm, "fahrer", button);
     });
-
 </script>
 
 </body>
