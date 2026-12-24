@@ -2006,9 +2006,42 @@
                                 <input type="text" id="driverPostalCode" placeholder="PLZ eintragen">
                             </div>
 
+                            <div class="form-group">
+                                <label>Führerscheinklasse</label>
+                                <select id="driverLicenseClass">
+                                    <option value="">Bitte auswählen</option>
+                                    <option value="B">B</option>
+                                    <option value="BE">BE</option>
+                                    <option value="C1">C1</option>
+                                    <option value="C1E">C1E</option>
+                                    <option value="C">C</option>
+                                    <option value="CE">CE</option>
+                                    <option value="D">D</option>
+                                    <option value="DE">DE</option>
+                                    <option value="Andere">Andere</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Fahrerfahrung (Jahre)</label>
+                                <input
+                                    type="number"
+                                    id="driverExperienceYears"
+                                    min="0"
+                                    max="60"
+                                    step="1"
+                                    placeholder="z. B. 5"
+                                >
+                            </div>
+
                         </div>
 
-                        <button class="primary-button" onclick="demoMessage()">
+                        <button
+                            type="button"
+                            class="primary-button"
+                            onclick="saveDriverProfile()"
+                            style="display:inline-block; margin-top:20px; visibility:visible; opacity:1;"
+                        >
                             Änderungen speichern
                         </button>
 
@@ -2245,7 +2278,7 @@
 
             const { data: driverData, error: driverError } = await supabase
                 .from("driver_profiles")
-                .select("phone, city, postal_code")
+                .select("phone, city, postal_code, license_class, experience_years")
                 .eq("user_id", currentUser.id)
                 .maybeSingle();
 
@@ -2264,6 +2297,9 @@
             document.getElementById("driverPhone").value = driverData?.phone || "";
             document.getElementById("driverCity").value = driverData?.city || "";
             document.getElementById("driverPostalCode").value = driverData?.postal_code || "";
+            document.getElementById("driverLicenseClass").value = driverData?.license_class || "";
+            document.getElementById("driverExperienceYears").value =
+                driverData?.experience_years ?? "";
 
             document.getElementById("sidebarDriverName").textContent = fullName;
             document.getElementById("driverAvatar").textContent =
@@ -2312,6 +2348,14 @@
             const phone = document.getElementById("driverPhone").value.trim();
             const city = document.getElementById("driverCity").value.trim();
             const postalCode = document.getElementById("driverPostalCode").value.trim();
+            const licenseClass = document.getElementById("driverLicenseClass").value;
+            const experienceInput = document.getElementById("driverExperienceYears").value.trim();
+            const experienceYears = experienceInput === "" ? 0 : Number(experienceInput);
+
+            if (!Number.isInteger(experienceYears) || experienceYears < 0 || experienceYears > 60) {
+                alert("Bitte gib eine gültige Fahrerfahrung zwischen 0 und 60 Jahren ein.");
+                return;
+            }
 
             if (!firstName || !lastName) {
                 alert("Bitte gib Vorname und Nachname ein.");
@@ -2339,6 +2383,8 @@
                     phone: phone || null,
                     city: city || null,
                     postal_code: postalCode || null,
+                    license_class: licenseClass || null,
+                    experience_years: experienceYears,
                     updated_at: new Date().toISOString()
                 }, { onConflict: "user_id" });
 
