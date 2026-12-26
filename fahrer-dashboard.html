@@ -889,11 +889,48 @@
             line-height: 1.7;
         }
 
-        .driver-content-locked .page-section {
+        .driver-content-locked .page-section:not(#documents) {
             filter: blur(5px);
             opacity: .55;
             pointer-events: none;
             user-select: none;
+        }
+
+        .document-upload-control {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 12px;
+        }
+
+        .document-upload-control input[type="file"] {
+            max-width: 100%;
+            color: var(--text);
+            font-size: 10px;
+        }
+
+        .document-upload-control button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .document-status.pending {
+            color: #9b712c;
+        }
+
+        .document-status.approved {
+            color: var(--green);
+        }
+
+        .document-status.rejected {
+            color: var(--red);
+        }
+
+        .document-feedback {
+            margin-top: 7px;
+            color: var(--text);
+            font-size: 10px;
         }
 
         /* HINWEISE */
@@ -2092,52 +2129,60 @@
                     <div>
                         <p class="eyebrow">UNTERLAGEN</p>
                         <h1>Meine Dokumente</h1>
-                        <p>Verwalte deine erforderlichen Fahrerunterlagen.</p>
+                        <p>Lade deine Fahrerunterlagen sicher und direkt bei MOBILORA hoch.</p>
                     </div>
                 </div>
 
                 <div class="notice">
-                    Die Dokumentenprüfung wird später über den geschützten
-                    MOBILORA-Bereich eingerichtet. Lade hier noch keine
-                    echten persönlichen Dokumente hoch.
+                    Deine Dateien werden in einem privaten Speicherbereich abgelegt.
+                    Erlaubt sind PDF, JPG und PNG. Pro Datei gilt hier zusätzlich ein
+                    Limit von 10 MB. Auch während der Freigabeprüfung kannst du deine
+                    Unterlagen bereits einreichen.
                 </div>
 
                 <div class="panel">
-
                     <div class="panel-heading">
                         <h2>Dokumentenübersicht</h2>
+                        <span class="muted" id="documentLoadStatus">Lade Status …</span>
                     </div>
 
-                    <div class="document-row">
-                        <div>
+                    <div class="document-row" id="documentRowIdentity">
+                        <div style="flex:1;min-width:0">
                             <strong>Personalausweis / Identitätsnachweis</strong>
                             <p>Identität des Fahrers</p>
+                            <div class="document-upload-control">
+                                <input type="file" id="identityFile" accept="application/pdf,image/jpeg,image/png">
+                                <button type="button" class="primary-button" onclick="uploadDriverDocument('identity','identityFile','identityStatus','identityFeedback')">Hochladen</button>
+                            </div>
+                            <p class="document-feedback" id="identityFeedback"></p>
                         </div>
-                        <span class="document-status">Noch offen</span>
+                        <span class="document-status" id="identityStatus">Noch offen</span>
                     </div>
 
-                    <div class="document-row">
-                        <div>
+                    <div class="document-row" id="documentRowLicense">
+                        <div style="flex:1;min-width:0">
                             <strong>Führerschein</strong>
                             <p>Gültigkeit und erforderliche Fahrerlaubnis</p>
+                            <div class="document-upload-control">
+                                <input type="file" id="licenseFile" accept="application/pdf,image/jpeg,image/png">
+                                <button type="button" class="primary-button" onclick="uploadDriverDocument('driving_license','licenseFile','licenseStatus','licenseFeedback')">Hochladen</button>
+                            </div>
+                            <p class="document-feedback" id="licenseFeedback"></p>
                         </div>
-                        <span class="document-status">Noch offen</span>
+                        <span class="document-status" id="licenseStatus">Noch offen</span>
                     </div>
 
-                    <div class="document-row">
-                        <div>
+                    <div class="document-row" id="documentRowInsurance">
+                        <div style="flex:1;min-width:0">
                             <strong>Versicherungsnachweis</strong>
                             <p>Erforderlicher Versicherungsschutz</p>
+                            <div class="document-upload-control">
+                                <input type="file" id="insuranceFile" accept="application/pdf,image/jpeg,image/png">
+                                <button type="button" class="primary-button" onclick="uploadDriverDocument('insurance','insuranceFile','insuranceStatus','insuranceFeedback')">Hochladen</button>
+                            </div>
+                            <p class="document-feedback" id="insuranceFeedback"></p>
                         </div>
-                        <span class="document-status">Noch offen</span>
-                    </div>
-
-                    <div class="document-row">
-                        <div>
-                            <strong>Gewerbenachweis</strong>
-                            <p>Falls für das jeweilige Geschäftsmodell erforderlich</p>
-                        </div>
-                        <span class="document-status">Noch offen</span>
+                        <span class="document-status" id="insuranceStatus">Noch offen</span>
                     </div>
 
                 </div>
@@ -2330,6 +2375,128 @@
                 banner.querySelector("p").textContent = "Dein aktueller Freigabestatus ist noch nicht eindeutig. Bitte kontaktiere MOBILORA.";
                 document.querySelector(".main-content").classList.add("driver-content-locked");
             }
+
+            await loadDriverDocuments();
+        }
+
+        const documentTypes = {
+            identity: { statusId: "identityStatus", feedbackId: "identityFeedback" },
+            driving_license: { statusId: "licenseStatus", feedbackId: "licenseFeedback" },
+            insurance: { statusId: "insuranceStatus", feedbackId: "insuranceFeedback" }
+        };
+
+        function setDocumentStatus(type, status, note) {
+            const config = documentTypes[type];
+            if (!config) return;
+            const element = document.getElementById(config.statusId);
+            const labels = {
+                wartet: "Wird geprüft",
+                freigegeben: "Freigegeben",
+                abgelehnt: "Abgelehnt",
+                pending: "Wird geprüft",
+                approved: "Freigegeben",
+                rejected: "Abgelehnt"
+            };
+            element.textContent = labels[status] || "Noch offen";
+            element.className = "document-status";
+            if (status === "wartet" || status === "pending") element.classList.add("pending");
+            if (status === "freigegeben" || status === "approved") element.classList.add("approved");
+            if (status === "abgelehnt" || status === "rejected") element.classList.add("rejected");
+            if (note) document.getElementById(config.feedbackId).textContent = "Hinweis von MOBILORA: " + note;
+        }
+
+        async function loadDriverDocuments() {
+            const loadStatus = document.getElementById("documentLoadStatus");
+            const { data, error } = await supabase
+                .from("driver_documents")
+                .select("document_type, status, admin_note, created_at")
+                .eq("user_id", currentUser.id)
+                .order("created_at", { ascending: false });
+
+            if (error) {
+                loadStatus.textContent = "Status konnte nicht geladen werden";
+                console.error("Dokumentenstatus:", error.message);
+                return;
+            }
+
+            const latestByType = {};
+            for (const document of (data || [])) {
+                if (!latestByType[document.document_type]) latestByType[document.document_type] = document;
+            }
+
+            for (const [type, config] of Object.entries(documentTypes)) {
+                const latest = latestByType[type];
+                if (latest) setDocumentStatus(type, latest.status, latest.admin_note);
+            }
+            loadStatus.textContent = "Status aktualisiert";
+        }
+
+        async function uploadDriverDocument(type, inputId, statusId, feedbackId) {
+            if (!currentUser) {
+                alert("Bitte melde dich erneut an.");
+                return;
+            }
+
+            const input = document.getElementById(inputId);
+            const file = input.files && input.files[0];
+            if (!file) {
+                alert("Bitte wähle zuerst eine Datei aus.");
+                return;
+            }
+
+            const allowedTypes = ["application/pdf", "image/jpeg", "image/png"];
+            if (!allowedTypes.includes(file.type)) {
+                alert("Erlaubt sind ausschließlich PDF-, JPG- und PNG-Dateien.");
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                alert("Die Datei ist größer als 10 MB. Bitte wähle eine kleinere Datei.");
+                return;
+            }
+
+            const feedback = document.getElementById(feedbackId);
+            const button = input.parentElement.querySelector("button");
+            button.disabled = true;
+            button.textContent = "Wird hochgeladen …";
+            feedback.textContent = "Upload läuft. Bitte das Fenster nicht schließen.";
+
+            const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+            const filePath = `${currentUser.id}/${type}/${Date.now()}_${safeName}`;
+
+            const { error: uploadError } = await supabase.storage
+                .from("fahrer-dokumente")
+                .upload(filePath, file, { contentType: file.type, upsert: false });
+
+            if (uploadError) {
+                feedback.textContent = "Upload fehlgeschlagen: " + uploadError.message;
+                button.disabled = false;
+                button.textContent = "Hochladen";
+                return;
+            }
+
+            const { error: recordError } = await supabase
+                .from("driver_documents")
+                .insert({
+                    user_id: currentUser.id,
+                    document_type: type,
+                    file_path: filePath,
+                    original_name: file.name,
+                    status: "wartet"
+                });
+
+            if (recordError) {
+                feedback.textContent = "Datei wurde hochgeladen, aber der Eintrag konnte nicht gespeichert werden. Bitte MOBILORA kontaktieren. Fehler: " + recordError.message;
+                button.disabled = false;
+                button.textContent = "Erneut versuchen";
+                return;
+            }
+
+            setDocumentStatus(type, "wartet");
+            feedback.textContent = "Dokument wurde sicher hochgeladen und wartet auf Prüfung.";
+            input.value = "";
+            button.disabled = false;
+            button.textContent = "Erneut hochladen";
         }
 
         async function saveDriverProfile() {
@@ -2413,6 +2580,7 @@
 
         window.showPage = showPage;
         window.saveDriverProfile = saveDriverProfile;
+        window.uploadDriverDocument = uploadDriverDocument;
         window.logout = logout;
 
         loadDriverDashboard();
