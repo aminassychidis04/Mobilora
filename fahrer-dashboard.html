@@ -1260,7 +1260,7 @@
                             <span>Abgeschlossene Fahrten</span>
                             <span class="stat-icon">✓</span>
                         </div>
-                        <h2>124</h2>
+                        <h2 id="statCompletedTransfers">0</h2>
                         <p>Erfolgreich abgeschlossen</p>
                     </div>
 
@@ -1269,7 +1269,7 @@
                             <span>Gesamtkilometer</span>
                             <span class="stat-icon">↗</span>
                         </div>
-                        <h2>28.450</h2>
+                        <h2 id="statTotalKilometers">0</h2>
                         <p>Bestätigte Kilometer</p>
                     </div>
 
@@ -1278,7 +1278,7 @@
                             <span>Bewertung</span>
                             <span class="stat-icon">★</span>
                         </div>
-                        <h2>4,9 / 5</h2>
+                        <h2 id="statAverageRating">Noch offen</h2>
                         <p>Durchschnittliche Bewertung</p>
                     </div>
 
@@ -1309,8 +1309,8 @@
 
                             <div class="kilometer-main">
 
-                                <div class="kilometer-total">
-                                    28.450 km
+                                <div class="kilometer-total" id="overviewTotalKilometers">
+                                    0 km
                                 </div>
 
                                 <p class="kilometer-caption">
@@ -1724,7 +1724,7 @@
                             <span>Abgeschlossene Fahrten</span>
                             <span class="stat-icon">✓</span>
                         </div>
-                        <h2>124</h2>
+                        <h2 id="statCompletedTransfers">0</h2>
                         <p>Erfolgreiche Überführungen</p>
                     </div>
 
@@ -1942,7 +1942,7 @@
                             <span>Gesamtbewertung</span>
                             <span class="stat-icon">★</span>
                         </div>
-                        <h2>4,9 / 5</h2>
+                        <h2 id="statAverageRating">Noch offen</h2>
                         <p>Beispielwert</p>
                     </div>
 
@@ -2101,17 +2101,17 @@
 
                         <div style="margin-top:22px">
                             <p class="muted">Bestätigte Gesamtkilometer</p>
-                            <h2 style="font-size:27px;margin-top:5px">28.450 km</h2>
+                            <h2 id="profileTotalKilometers" style="font-size:27px;margin-top:5px">0 km</h2>
                         </div>
 
                         <div style="margin-top:18px">
                             <p class="muted">Abgeschlossene Überführungen</p>
-                            <h2 style="font-size:22px;margin-top:5px">124</h2>
+                            <h2 id="profileCompletedTransfers" style="font-size:22px;margin-top:5px">0</h2>
                         </div>
 
                         <div style="margin-top:18px">
                             <p class="muted">Durchschnittliche Bewertung</p>
-                            <h2 style="font-size:22px;margin-top:5px">4,9 / 5 ★</h2>
+                            <h2 id="profileAverageRating" style="font-size:22px;margin-top:5px">Noch keine Bewertung</h2>
                         </div>
 
                     </div>
@@ -2265,6 +2265,97 @@
         let currentUser = null;
         let driverIsApproved = false;
 
+        function formatKilometers(value) {
+            return new Intl.NumberFormat("de-DE").format(Number(value || 0)) + " km";
+        }
+
+        function formatRating(value) {
+            const rating = Number(value || 0);
+            return rating > 0
+                ? rating.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + " / 5 ★"
+                : "Noch keine Bewertung";
+        }
+
+        function levelLabel(level) {
+            const labels = {
+                bronze: "Bronze",
+                silber: "Silber",
+                gold: "Gold",
+                platin: "Platin"
+            };
+            return labels[String(level || "bronze").toLowerCase()] || "Bronze";
+        }
+
+        async function loadDriverStatistics() {
+            const { data, error } = await supabase
+                .from("driver_statistics")
+                .select("total_kilometers, completed_transfers, average_rating, punctuality_rate, driver_level")
+                .eq("user_id", currentUser.id)
+                .maybeSingle();
+
+            if (error) {
+                console.error("Fahrerstatistiken konnten nicht geladen werden:", error.message);
+                return;
+            }
+
+            if (!data) {
+                console.warn("Für dieses Fahrerprofil wurde noch kein Statistikdatensatz gefunden.");
+                return;
+            }
+
+            const kilometers = Number(data.total_kilometers || 0);
+            const completed = Number(data.completed_transfers || 0);
+            const rating = Number(data.average_rating || 0);
+            const level = levelLabel(data.driver_level);
+
+            const setText = (id, value) => {
+                const element = document.getElementById(id);
+                if (element) element.textContent = value;
+            };
+
+            setText("statCompletedTransfers", completed.toLocaleString("de-DE"));
+            setText("statTotalKilometers", kilometers.toLocaleString("de-DE"));
+            setText("overviewTotalKilometers", formatKilometers(kilometers));
+            setText("profileTotalKilometers", formatKilometers(kilometers));
+            setText("profileCompletedTransfers", completed.toLocaleString("de-DE"));
+            setText("statAverageRating", formatRating(rating));
+            setText("profileAverageRating", formatRating(rating));
+
+            document.querySelectorAll(".level-name").forEach(element => {
+                element.textContent = level;
+            });
+
+            document.querySelectorAll(".level-step").forEach(element => {
+                element.classList.remove("current");
+                const heading = element.querySelector("strong");
+                if (heading && heading.textContent.trim().toLowerCase() === level.toLowerCase()) {
+                    element.classList.add("current");
+                    const description = element.childNodes;
+                    // Keep the existing level description and only update the active label.
+                    const activeText = element.querySelector(".current-label");
+                    if (activeText) activeText.remove();
+                }
+            });
+
+            const levelDescriptions = {
+                Bronze: "Einsteiger – dein MOBILORA-Fahrerprofil ist angelegt.",
+                Silber: "Erfahren – du hast bereits weitere bestätigte Überführungen gesammelt.",
+                Gold: "Vertrauenswürdig – du hast eine starke Leistung bei MOBILORA gezeigt.",
+                Platin: "Premium-Fahrer – du hast das höchste MOBILORA-Fahrerlevel erreicht."
+            };
+
+            document.querySelectorAll(".level-description").forEach(element => {
+                element.textContent = levelDescriptions[level];
+            });
+
+            // Die Datenbank enthält derzeit keine monatliche Kilometeraufteilung.
+            // Deshalb werden die bisherigen Demo-Monatswerte nicht als echte Werte ausgegeben.
+            document.querySelectorAll(".kilometer-detail strong").forEach(element => {
+                element.textContent = "Noch nicht verfügbar";
+            });
+        }
+
+
         function showPage(pageId, button) {
             document.querySelectorAll('.page-section').forEach(section => {
                 section.classList.remove('active');
@@ -2377,6 +2468,7 @@
             }
 
             await loadDriverDocuments();
+            await loadDriverStatistics();
         }
 
         const documentTypes = {
